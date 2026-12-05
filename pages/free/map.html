@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drugstore map – SpotGamot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../" data-page="map" data-area="public">
+  <div id="app-header"></div>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-8">
+    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Drugstores on the map</h1>
+    <p class="mut text-sm mt-1">Select a medicine to see nearby pharmacies color-coded by live stock level.</p>
+
+    <div class="grid sm:grid-cols-[1fr_auto_auto] gap-3 mt-5 items-center">
+      <select id="med" class="inp" aria-label="Medicine"></select>
+      <select id="radius" class="inp" aria-label="Distance">
+        <option value="0">Any distance</option>
+        <option value="1">Within 1 km</option>
+        <option value="3">Within 3 km</option>
+        <option value="5">Within 5 km</option>
+        <option value="10">Within 10 km</option>
+      </select>
+      <label class="text-sm font-medium flex gap-2 items-center cursor-pointer">
+        <input type="checkbox" id="inStock"> In stock only
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 mt-3">
+      <button id="pick" class="chip" type="button">📌 Set my location on map</button>
+      <span id="hint" class="text-xs mut" role="status"></span>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_350px] gap-4 mt-4">
+      <div id="map" class="map card overflow-hidden" style="height:62vh;min-height:400px" role="application" aria-label="Map of nearby drugstores"></div>
+      <aside>
+        <p id="count" class="text-sm mut font-medium mb-2"></p>
+        <div id="list" class="space-y-2.5 lg:max-h-[62vh] lg:overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/shared/data.js"></script>
+  <script src="../../js/shared/utils.js"></script>
+  <script src="../../js/shared/geo.js"></script>
+  <script src="../../js/shared/api.js"></script>
+  <script src="../../js/shared/layout.js"></script>
+  <script src="../../js/free/map.js"></script>
+  <script>SG.layout.init();</script>
+</body>
+</html>

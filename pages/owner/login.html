@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team login – SpotGamot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../" data-page="ologin" data-area="public" data-geo="off">
+  <div id="app-header"></div>
+
+  <main class="max-w-md w-full mx-auto px-4 py-12 md:py-16">
+    <div class="card p-7 md:p-8">
+      <div class="w-11 h-11 rounded-2xl grid place-items-center text-xl mb-4" style="background:var(--soft)">🛡️</div>
+      <h1 class="text-2xl font-extrabold tracking-tight">SpotGamot Admin Login</h1>
+      <p class="mut text-sm mt-1">Restricted console for SpotGamot administrators and partner reviewers.</p>
+
+      <form id="f" class="mt-6 space-y-4">
+        <div>
+          <label class="text-sm font-semibold block mb-1.5" for="email">Admin email</label>
+          <input id="email" type="email" class="inp" placeholder="admin@spotgamot.ph" autocomplete="email" required>
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold block mb-1.5" for="pw">Password</label>
+          <input id="pw" type="password" class="inp" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm mut cursor-pointer select-none">
+          <input type="checkbox" id="show"> Show password
+        </label>
+
+        <p id="err" class="alert-err" role="alert"></p>
+
+        <button id="go" type="submit" class="btn w-full py-3">Sign in to Admin Console</button>
+      </form>
+
+      <p class="text-xs mut mt-6 pt-5 border-t text-center" style="border-color:var(--line)">
+        Looking for the customer or pharmacy login? <a href="../auth/login.html" class="br font-bold hover:underline">Go to main login</a>
+      </p>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/shared/data.js"></script>
+  <script src="../../js/shared/utils.js"></script>
+  <script src="../../js/shared/api.js"></script>
+  <script src="../../js/shared/layout.js"></script>
+  <script src="../../js/owner/login.js"></script>
+  <script>SG.layout.init();</script>
+</body>
+</html>

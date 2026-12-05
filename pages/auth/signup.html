@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account – SpotGamot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../" data-page="signup" data-area="public" data-geo="off">
+  <div id="app-header"></div>
+
+  <!-- Step 1: Role Selection Modal (blocks credential entry until selected) -->
+  <div id="roleModal" class="modal open" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
+    <div class="card p-6 md:p-8 w-full max-w-lg bg-white space-y-5">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full" style="background:#e6f7f2;color:var(--brand)">
+            Step 1 of 2
+          </span>
+          <button
+            id="closeRoleModalBtn"
+            type="button"
+            class="w-8 h-8 rounded-xl border grid place-items-center text-sm font-bold mut hover:opacity-80 transition"
+            style="border-color:var(--line);background:var(--bg)"
+            aria-label="Cancel account creation"
+            title="Cancel">
+            ✕
+          </button>
+        </div>
+        <h2 id="roleModalTitle" class="text-xl md:text-2xl font-extrabold tracking-tight mt-2">
+          How will you use SpotGamot?
+        </h2>
+        <p class="mut text-xs md:text-sm mt-1">
+          Select your account type first before entering your credentials.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <button
+          type="button"
+          data-pick-role="customer"
+          class="card card-hover p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
+          style="border-color:var(--line)">
+          <div>
+            <span class="text-2xl" aria-hidden="true">🧑</span>
+            <h3 class="font-extrabold text-base mt-2.5">I am a Customer</h3>
+            <p class="mut text-xs leading-relaxed mt-1">
+              Search medicines across nearby pharmacies, compare live prices, and pin your location.
+            </p>
+          </div>
+          <span class="text-xs font-bold br mt-4">Continue as Customer</span>
+        </button>
+
+        <button
+          type="button"
+          data-pick-role="pharmacy"
+          class="card card-hover p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
+          style="border-color:var(--line)">
+          <div>
+            <span class="text-2xl" aria-hidden="true">🏥</span>
+            <h3 class="font-extrabold text-base mt-2.5">I am a Drugstore Owner</h3>
+            <p class="mut text-xs leading-relaxed mt-1">
+              Register your pharmacy branch, pin your store on the map, and manage live stock.
+            </p>
+          </div>
+          <span class="text-xs font-bold br mt-4">Continue as Drugstore Owner</span>
+        </button>
+      </div>
+
+      <div class="border-t pt-4 text-center text-xs mut" style="border-color:var(--line)">
+        Already have an account? <a id="modalToLogin" href="login.html" class="font-bold br hover:underline">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Credentials Form -->
+  <main class="max-w-md w-full mx-auto px-4 py-12">
+    <div class="card p-7 md:p-8 bg-white">
+      <h1 class="text-2xl font-extrabold tracking-tight">Create your account</h1>
+      <p id="roleSubtitle" class="mut text-sm mt-1">Enter your details below to get started.</p>
+
+      <!-- Selected Role Bar with Change trigger -->
+      <div class="mt-4 px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background:var(--bg);border-color:var(--line)">
+        <span>Account type: <b id="selectedRoleLabel" style="color:var(--brand)">Not selected</b></span>
+        <button id="changeRoleBtn" type="button" class="font-bold br hover:underline">Change</button>
+      </div>
+
+      <form id="signupForm" class="mt-5 space-y-4" novalidate>
+        <fieldset id="formFields" disabled class="space-y-4">
+          <div>
+            <label for="name" class="block text-xs font-bold mb-1.5">Full name</label>
+            <input id="name" type="text" class="inp" placeholder="Juan Dela Cruz" autocomplete="name" required>
+          </div>
+
+          <div>
+            <label for="email" class="block text-xs font-bold mb-1.5">Email address</label>
+            <input id="email" type="email" class="inp" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div>
+            <label for="password" class="block text-xs font-bold mb-1.5">
+              Password <span class="mut font-normal">(8+ characters)</span>
+            </label>
+            <input id="password" type="password" class="inp" placeholder="At least 8 characters" autocomplete="new-password" required>
+          </div>
+
+          <div>
+            <label for="confirm" class="block text-xs font-bold mb-1.5">Confirm password</label>
+            <input id="confirm" type="password" class="inp" placeholder="Re-enter your password" autocomplete="new-password" required>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs mut cursor-pointer select-none">
+            <input id="showPw" type="checkbox"> Show passwords
+          </label>
+
+          <label class="flex items-start gap-2 text-xs mut cursor-pointer select-none leading-relaxed">
+            <input id="terms" type="checkbox" class="mt-0.5">
+            <span>I agree to the SpotGamot Terms of Service and Privacy Policy.</span>
+          </label>
+
+          <p id="err" class="alert-err" role="alert"></p>
+          <p id="ok" class="text-xs font-semibold hidden p-3 rounded-xl" style="background:#e6f7f2;color:var(--brand)" role="status"></p>
+
+          <button id="submitBtn" type="submit" class="btn w-full py-2.5 text-sm">Create account</button>
+        </fieldset>
+      </form>
+
+      <div class="border-t mt-6 pt-5 text-center text-xs mut" style="border-color:var(--line)">
+        Already have an account? <a id="toLogin" href="login.html" class="font-bold br hover:underline">Log in</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/shared/data.js"></script>
+  <script src="../../js/shared/utils.js"></script>
+  <script src="../../js/shared/api.js"></script>
+  <script src="../../js/shared/layout.js"></script>
+  <script>
+    SG.layout.init();
+
+    (function () {
+      const next = SG.qs("next");
+      if (next) {
+        ["toLogin", "modalToLogin"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = "login.html?next=" + encodeURIComponent(next);
+        });
+      }
+
+      if (SG.auth && SG.auth.ready) {
+        SG.auth.ready.then(() => {
+          if (SG.auth.user) SG.auth.goHome(next);
+        });
+      }
+
+      let selectedRole = null;
+
+      const modal = document.getElementById("roleModal");
+      const fieldset = document.getElementById("formFields");
+      const roleLabel = document.getElementById("selectedRoleLabel");
+      const subtitle = document.getElementById("roleSubtitle");
+      const submitBtn = document.getElementById("submitBtn");
+      const nameEl = document.getElementById("name");
+      const emailEl = document.getElementById("email");
+      const pwEl = document.getElementById("password");
+      const confirmEl = document.getElementById("confirm");
+      const termsEl = document.getElementById("terms");
+      const errEl = document.getElementById("err");
+      const okEl = document.getElementById("ok");
+
+      const ROLE_META = {
+        customer: {
+          label: "🧑 Customer",
+          subtitle: "Search medicines across nearby pharmacies and compare live stock prices.",
+          cta: "Create customer account"
+        },
+        pharmacy: {
+          label: "🏥 Drugstore Owner",
+          subtitle: "Create your partner account first, then register your pharmacy details.",
+          cta: "Continue to drugstore setup"
+        }
+      };
+
+      function openRoleModal() {
+        fieldset.disabled = true;
+        modal.classList.add("open");
+      }
+
+      function selectRole(role) {
+        if (!ROLE_META[role]) return;
+        selectedRole = role;
+        const meta = ROLE_META[role];
+        roleLabel.textContent = meta.label;
+        subtitle.textContent = meta.subtitle;
+        submitBtn.textContent = meta.cta;
+        errEl.textContent = "";
+
+        modal.classList.remove("open");
+        fieldset.disabled = false;
+        setTimeout(() => nameEl.focus(), 40);
+      }
+
+      document.getElementById("closeRoleModalBtn").addEventListener("click", () => {
+        if (selectedRole) {
+          modal.classList.remove("open");
+          fieldset.disabled = false;
+        } else {
+          location.href = "../../index.html";
+        }
+      });
+
+      document.querySelectorAll("[data-pick-role]").forEach((btn) => {
+        btn.addEventListener("click", () => selectRole(btn.dataset.pickRole));
+      });
+
+      document.getElementById("changeRoleBtn").addEventListener("click", openRoleModal);
+
+      document.getElementById("showPw").addEventListener("change", (e) => {
+        const type = e.target.checked ? "text" : "password";
+        pwEl.type = type;
+        confirmEl.type = type;
+      });
+
+      document.getElementById("signupForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errEl.textContent = "";
+        okEl.classList.add("hidden");
+
+        if (!selectedRole) {
+          openRoleModal();
+          return;
+        }
+
+        const fullName = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const password = pwEl.value;
+        const confirm = confirmEl.value;
+
+        if (!fullName) {
+          errEl.textContent = "Please enter your full name.";
+          return;
+        }
+        if (!email) {
+          errEl.textContent = "Please enter a valid email address.";
+          return;
+        }
+        if (password.length < 8) {
+          errEl.textContent = "Password must be at least 8 characters long.";
+          return;
+        }
+        if (password !== confirm) {
+          errEl.textContent = "Passwords do not match.";
+          return;
+        }
+        if (!termsEl.checked) {
+          errEl.textContent = "Please agree to the Terms of Service and Privacy Policy.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating account…";
+
+        const postSignupNext = selectedRole === "pharmacy" ? "pages/pharmacy/signup.html" : next;
+        const res = await SG.auth.signUp({
+          email,
+          password,
+          fullName,
+          accountType: selectedRole,
+          next: postSignupNext
+        });
+
+        if (res.error) {
+          errEl.textContent = res.error.message || "Could not create your account.";
+          submitBtn.disabled = false;
+          submitBtn.textContent = ROLE_META[selectedRole].cta;
+          return;
+        }
+
+        if (res.signedIn) {
+          SG.auth.goHome(postSignupNext);
+          return;
+        }
+
+        okEl.textContent = "Account created! Please check your email to confirm your address, then log in.";
+        okEl.classList.remove("hidden");
+        submitBtn.disabled = false;
+        submitBtn.textContent = ROLE_META[selectedRole].cta;
+      });
+    })();
+  </script>
+</body>
+</html>

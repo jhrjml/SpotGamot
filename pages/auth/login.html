@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – SpotGamot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../" data-page="login" data-area="public" data-geo="off">
+  <div id="app-header"></div>
+
+  <main class="max-w-md w-full mx-auto px-4 py-12">
+    <div class="card p-7 md:p-8 bg-white">
+      <h1 class="text-2xl font-extrabold tracking-tight">Welcome back</h1>
+      <p class="mut text-sm mt-1">Sign in with your email and password—you will be directed to your portal automatically.</p>
+
+      <form id="loginForm" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="email" class="block text-xs font-bold mb-1.5">Email address</label>
+          <input id="email" type="email" class="inp" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="password" class="text-xs font-bold">Password</label>
+            <a href="forgot.html" class="text-xs font-semibold br hover:underline">Forgot password?</a>
+          </div>
+          <input id="password" type="password" class="inp" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs mut cursor-pointer select-none">
+          <input id="showPw" type="checkbox"> Show password
+        </label>
+
+        <p id="err" class="alert-err" role="alert"></p>
+
+        <button id="submitBtn" type="submit" class="btn w-full py-2.5 text-sm">Log in</button>
+      </form>
+
+      <div class="border-t mt-6 pt-5 text-center text-xs mut" style="border-color:var(--line)">
+        New to SpotGamot? <a id="toSignup" href="signup.html" class="font-bold br hover:underline">Create an account</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/shared/data.js"></script>
+  <script src="../../js/shared/utils.js"></script>
+  <script src="../../js/shared/api.js"></script>
+  <script src="../../js/shared/layout.js"></script>
+  <script>
+    SG.layout.init();
+
+    (function () {
+      const next = SG.qs("next");
+      if (next) {
+        const signupLink = document.getElementById("toSignup");
+        if (signupLink) signupLink.href = "signup.html?next=" + encodeURIComponent(next);
+      }
+
+      if (SG.auth && SG.auth.ready) {
+        SG.auth.ready.then(() => {
+          if (SG.auth.user) SG.auth.goHome(next);
+        });
+      }
+
+      const form = document.getElementById("loginForm");
+      const emailEl = document.getElementById("email");
+      const pwEl = document.getElementById("password");
+      const errEl = document.getElementById("err");
+      const btn = document.getElementById("submitBtn");
+
+      const ROLE_DEST_LABEL = {
+        customer: "Opening customer portal…",
+        pharmacy: "Opening pharmacy partner dashboard…",
+        owner: "Opening admin console…"
+      };
+
+      document.getElementById("showPw").addEventListener("change", (e) => {
+        pwEl.type = e.target.checked ? "text" : "password";
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errEl.textContent = "";
+
+        const email = emailEl.value.trim();
+        const password = pwEl.value;
+        if (!email || !password) {
+          errEl.textContent = "Please enter both your email address and password.";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Checking account…";
+
+        const res = await SG.auth.signIn(email, password);
+        if (res.error) {
+          errEl.textContent = res.error.message || "Invalid email or password.";
+          btn.disabled = false;
+          btn.textContent = "Log in";
+          return;
+        }
+
+        btn.textContent = ROLE_DEST_LABEL[res.role] || "Redirecting…";
+        SG.auth.goHome(next);
+      });
+    })();
+  </script>
+</body>
+</html>

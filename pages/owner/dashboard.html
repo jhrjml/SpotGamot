@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner overview – SpotGamot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../" data-page="odash" data-area="owner" data-geo="off">
+  <div id="app-header"></div>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-8">
+    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Owner overview</h1>
+    <p class="mut text-sm mt-1">Platform revenue, active partner drugstores, and user metrics at a glance.</p>
+
+    <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-6"></div>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-6">
+      <section class="card p-5">
+        <h2 class="font-extrabold text-base">Monthly revenue by plan</h2>
+        <div id="revenue" class="mt-4 space-y-4"></div>
+      </section>
+      <section class="card p-5">
+        <h2 class="font-extrabold text-base">Customer breakdown</h2>
+        <div id="users" class="mt-4 space-y-4"></div>
+      </section>
+    </div>
+
+    <section class="card p-5 mt-6">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-extrabold text-base">Waiting for partner approval</h2>
+        <a href="partners.html" class="text-sm br font-bold hover:underline">Review all</a>
+      </div>
+      <div id="pending" class="mt-2"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/shared/data.js"></script>
+  <script src="../../js/shared/utils.js"></script>
+  <script src="../../js/shared/api.js"></script>
+  <script>SG.auth.guard(["owner"]);</script>
+  <script src="../../js/owner/store.js"></script>
+  <script src="../../js/shared/layout.js"></script>
+  <script src="../../js/owner/dashboard.js"></script>
+  <script>SG.layout.init();</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "spotgamot",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "live-server --port=5500 --host=localhost --open=/index.html",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
