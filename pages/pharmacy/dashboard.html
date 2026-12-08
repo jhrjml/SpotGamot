@@ -1,82 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pharmacy dashboard – SpotGamot</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="../../css/styles.css">
-</head>
-<body data-root="../../" data-page="dashboard" data-area="pharmacy" data-geo="off">
-  <div id="app-header"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pharmacy dashboard – SpotGamot</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body
+    data-root="../../"
+    data-page="dashboard"
+    data-area="pharmacy"
+    data-geo="off"
+  >
+    <div id="app-header"></div>
 
-  <main class="max-w-6xl w-full mx-auto px-4 py-8">
-    <div id="top"></div>
-    <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-6"></div>
+    <main class="max-w-[1600px] w-full mx-auto px-4 py-8">
+      <div id="top"></div>
+      <div
+        id="stats"
+        class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-6"
+      ></div>
 
-    <div class="grid lg:grid-cols-[1fr_340px] gap-6 mt-6">
-      <section class="card p-5 overflow-x-auto">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-extrabold text-lg">Live inventory</h2>
-            <p class="text-xs mut">Changes sync immediately to patient search results.</p>
-          </div>
-          <span id="saved" class="text-xs br font-bold" role="status"></span>
-        </div>
-        <table class="w-full text-sm min-w-[640px]">
-          <thead class="mut text-left text-xs uppercase tracking-wider">
-            <tr>
-              <th class="py-2.5">Medicine</th>
-              <th>Price ₱</th>
-              <th>On shelf</th>
-              <th class="text-center">Held</th>
-              <th>Customer status</th>
-              <th class="text-right">Quick adjust</th>
-            </tr>
-          </thead>
-          <tbody id="stock"></tbody>
-        </table>
-      </section>
-
-      <aside class="space-y-5 self-start">
-        <div class="card p-5">
-          <h2 class="font-extrabold text-base mb-3">Add medication</h2>
-          <form id="addForm" class="space-y-3">
-            <input id="aName" list="medList" class="inp" placeholder="Medicine name" required autocomplete="off">
-            <datalist id="medList"></datalist>
-            <div class="grid grid-cols-2 gap-2.5">
-              <input id="aPrice" type="number" min="0" step="0.5" class="inp" placeholder="Price (₱)" required>
-              <input id="aQty" type="number" min="0" step="1" class="inp" placeholder="Quantity" required>
+      <div class="grid lg:grid-cols-[1fr_340px] gap-6 mt-6">
+        <section class="card p-5 overflow-x-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-extrabold text-lg">Live inventory</h2>
+              <p class="text-xs mut">
+                Changes sync immediately to patient search results.
+              </p>
             </div>
-            <details class="text-sm rounded-xl p-3 border" style="background:var(--bg);border-color:var(--line)">
-              <summary class="cursor-pointer br font-semibold">Not in catalog? Add details</summary>
-              <div class="space-y-2.5 mt-3">
-                <input id="aGen" class="inp" placeholder="Generic name">
-                <select id="aCat" class="inp"></select>
-                <label class="flex items-center gap-2 text-xs mut cursor-pointer">
-                  <input type="checkbox" id="aRx"> Prescription required
-                </label>
+            <span id="saved" class="text-xs br font-bold" role="status"></span>
+          </div>
+          <table class="w-full text-sm min-w-[640px]">
+            <thead class="mut text-left text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-2.5">Medicine</th>
+                <th>Price ₱</th>
+                <th>On shelf</th>
+                <th class="text-center">Held</th>
+                <th>Customer status</th>
+                <th class="text-right">Quick adjust</th>
+              </tr>
+            </thead>
+            <tbody id="stock"></tbody>
+          </table>
+        </section>
+
+        <aside class="space-y-5 self-start">
+          <div class="card p-5">
+            <h2 class="font-extrabold text-base mb-3">Add medication</h2>
+            <form id="addForm" class="space-y-3">
+              <input
+                id="aName"
+                list="medList"
+                class="inp"
+                placeholder="Medicine name"
+                required
+                autocomplete="off"
+              />
+              <datalist id="medList"></datalist>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input
+                  id="aPrice"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  class="inp"
+                  placeholder="Price (₱)"
+                  required
+                />
+                <input
+                  id="aQty"
+                  type="number"
+                  min="0"
+                  step="1"
+                  class="inp"
+                  placeholder="Quantity"
+                  required
+                />
               </div>
-            </details>
-            <button type="submit" class="btn w-full">Add to stock</button>
-          </form>
-        </div>
-        <div id="profile" class="card p-5"></div>
-      </aside>
-    </div>
-  </main>
+              <details
+                class="text-sm rounded-xl p-3 border"
+                style="background: var(--bg); border-color: var(--line)"
+              >
+                <summary class="cursor-pointer br font-semibold">
+                  Not in catalog? Add details
+                </summary>
+                <div class="space-y-2.5 mt-3">
+                  <input id="aGen" class="inp" placeholder="Generic name" />
+                  <select id="aCat" class="inp"></select>
+                  <label
+                    class="flex items-center gap-2 text-xs mut cursor-pointer"
+                  >
+                    <input type="checkbox" id="aRx" /> Prescription required
+                  </label>
+                </div>
+              </details>
+              <button type="submit" class="btn w-full">Add to stock</button>
+            </form>
+          </div>
+          <div id="profile" class="card p-5"></div>
+        </aside>
+      </div>
+    </main>
 
-  <div id="app-footer"></div>
+    <div id="app-footer"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/shared/data.js"></script>
-  <script src="../../js/shared/utils.js"></script>
-  <script src="../../js/shared/api.js"></script>
-  <script>SG.auth.guard(["pharmacy"]);</script>
-  <script src="../../js/pharmacy/store.js"></script>
-  <script src="../../js/shared/layout.js"></script>
-  <script src="../../js/pharmacy/dashboard.js"></script>
-  <script>SG.layout.init();</script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/shared/data.js"></script>
+    <script src="../../js/shared/utils.js"></script>
+    <script src="../../js/shared/api.js"></script>
+    <script>
+      SG.auth.guard(["pharmacy"]);
+    </script>
+    <script src="../../js/pharmacy/store.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+    <script src="../../js/pharmacy/dashboard.js"></script>
+    <script>
+      SG.layout.init();
+    </script>
+  </body>
 </html>

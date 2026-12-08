@@ -29,9 +29,12 @@
     if (marker) {
       marker.setLatLng([pin.lat, pin.lng]);
     } else {
-      marker = L.marker([pin.lat, pin.lng], { icon: SG.geo.pinIcon("var(--brand)") }).addTo(map);
+      marker = L.marker([pin.lat, pin.lng], {
+        icon: SG.geo.pinIcon("var(--brand)"),
+      }).addTo(map);
     }
-    $("#pinStatus").innerHTML = `<span style="color:var(--brand)" class="font-semibold">✓ Pinned at ${pin.lat}, ${pin.lng}</span>`;
+    $("#pinStatus").innerHTML =
+      `<span style="color:var(--brand)" class="font-semibold">✓ Pinned at ${pin.lat}, ${pin.lng}</span>`;
   }
 
   map.on("click", (e) => setPin(e.latlng.lat, e.latlng.lng));
@@ -78,8 +81,67 @@
     const val = document.querySelector("[name=billing]:checked").value;
     $("#b-monthly").classList.toggle("on", val === "monthly");
     $("#b-yearly").classList.toggle("on", val === "yearly");
+    $("#payTotal").textContent = SG.peso(SG.PRICES.partner[val]);
+    $("#submit").textContent = submitLabel();
   }
-  document.querySelectorAll("[name=billing]").forEach((r) => (r.onchange = paintBilling));
+
+  function submitLabel() {
+    const val = document.querySelector("[name=billing]:checked").value;
+    return `Pay ${SG.peso(SG.PRICES.partner[val])} & submit application`;
+  }
+
+  // ---------- Payment (simulated GCash / card) ----------
+  let method = "GCash";
+  const digits = (v) => String(v).replace(/\D/g, "");
+
+  document.querySelectorAll("[data-method]").forEach((b) => {
+    b.onclick = () => {
+      method = b.dataset.method;
+      document
+        .querySelectorAll("[data-method]")
+        .forEach((x) => x.classList.toggle("on", x === b));
+      $("#payGcash").classList.toggle("hidden", method !== "GCash");
+      $("#payCard").classList.toggle("hidden", method !== "Card");
+      $("#err").textContent = "";
+    };
+  });
+  $("#payGcashNo").oninput = (e) =>
+    (e.target.value = digits(e.target.value).slice(0, 11));
+  $("#payCardNo").oninput = (e) =>
+    (e.target.value = digits(e.target.value)
+      .slice(0, 16)
+      .replace(/(.{4})/g, "$1 ")
+      .trim());
+  $("#payExp").oninput = (e) => {
+    const d = digits(e.target.value).slice(0, 4);
+    e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+  };
+  $("#payCvc").oninput = (e) =>
+    (e.target.value = digits(e.target.value).slice(0, 4));
+
+  function validatePayment() {
+    if (method === "GCash") {
+      const n = digits($("#payGcashNo").value);
+      if (!/^09\d{9}$/.test(n))
+        return {
+          error: "Enter a valid 11-digit GCash number starting with 09.",
+        };
+      return { ref: "GCash ••••" + n.slice(-4) };
+    }
+    const n = digits($("#payCardNo").value);
+    if (n.length !== 16)
+      return { error: "Enter a valid 16-digit card number." };
+    const m = $("#payExp").value.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!m) return { error: "Enter the card expiry date as MM/YY." };
+    if (new Date(2000 + Number(m[2]), Number(m[1]), 1) <= new Date())
+      return { error: "This card has expired." };
+    if (!/^\d{3,4}$/.test($("#payCvc").value))
+      return { error: "Enter the 3 or 4-digit card CVC." };
+    return { ref: "Card ••••" + n.slice(-4) };
+  }
+  document
+    .querySelectorAll("[name=billing]")
+    .forEach((r) => (r.onchange = paintBilling));
   paintBilling();
 
   $("#f").addEventListener("submit", async (e) => {
@@ -89,7 +151,8 @@
     errEl.textContent = "";
 
     if (!pin) {
-      errEl.textContent = "Please click on the map to pin your drugstore’s exact location.";
+      errEl.textContent =
+        "Please click on the map to pin your drugstore’s exact location.";
       return;
     }
 
@@ -102,6 +165,13 @@
     }
 
     const billing = document.querySelector("[name=billing]:checked").value;
+
+    const pay = validatePayment();
+    if (pay.error) {
+      errEl.textContent = pay.error;
+      return;
+    }
+
     btn.disabled = true;
     btn.textContent = "Submitting application…";
 
@@ -114,13 +184,28 @@
       close,
       billing,
       lat: pin.lat,
-      lng: pin.lng
+      lng: pin.lng,
     });
 
     if (r.error) {
       errEl.textContent = r.error;
       btn.disabled = false;
-      btn.textContent = "Submit drugstore application";
+      btn.textContent = submitLabel();
+      return;
+    }
+
+    btn.textContent = "Processing payment…";
+    const paid = await SG.pharmacy.pay(method, pay.ref);
+    if (paid.error) {
+      // Application exists but the payment did not go through: send them to the dashboard to retry.
+      errEl.textContent =
+        "Your application was saved, but the payment failed: " +
+        paid.error +
+        " You can pay again from your dashboard.";
+      btn.type = "button";
+      btn.disabled = false;
+      btn.textContent = "Open my dashboard";
+      btn.onclick = () => (location.href = "dashboard.html");
       return;
     }
 

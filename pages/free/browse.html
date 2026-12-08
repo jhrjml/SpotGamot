@@ -1,49 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find medicine – SpotGamot</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="../../css/styles.css">
-</head>
-<body data-root="../../" data-page="browse" data-area="public">
-  <div id="app-header"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find medicine – SpotGamot</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body data-root="../../" data-page="browse" data-area="public">
+    <div id="app-header"></div>
 
-  <main class="max-w-6xl w-full mx-auto px-4 py-8">
-    <div class="flex flex-wrap items-end justify-between gap-2">
-      <div>
-        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Find medicine nearby</h1>
-        <p class="mut text-sm mt-1">Compare live availability and prices across partner drugstores.</p>
+    <main class="max-w-[1600px] w-full mx-auto px-4 py-8">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+            Find medicine nearby
+          </h1>
+          <p class="mut text-sm mt-1">
+            Compare live availability and prices across partner drugstores.
+          </p>
+        </div>
+        <span class="pill"><span class="live-dot"></span> Live stock</span>
       </div>
-      <span class="pill"><span class="live-dot"></span> Live stock</span>
-    </div>
 
-    <input id="q" class="inp mt-5" placeholder="Search brand or generic e.g. Biogesic, Paracetamol, Losartan…" autocomplete="off">
+      <input
+        id="q"
+        class="inp mt-5"
+        placeholder="Search brand or generic e.g. Biogesic, Paracetamol, Losartan…"
+        autocomplete="off"
+      />
 
-    <div class="flex flex-wrap items-center gap-2 mt-4">
-      <div id="cats" class="flex gap-2 overflow-x-auto pb-1"></div>
-      <label class="ml-auto text-sm font-medium flex items-center gap-2 cursor-pointer">
-        <input type="checkbox" id="inStock"> In stock only
-      </label>
-    </div>
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <div id="cats" class="flex gap-2 overflow-x-auto pb-1"></div>
+        <label
+          class="ml-auto text-sm font-medium flex items-center gap-2 cursor-pointer"
+        >
+          <input type="checkbox" id="inStock" /> In stock only
+        </label>
+      </div>
 
-    <p id="count" class="text-sm mut mt-5"></p>
-    <div id="list" class="grid md:grid-cols-2 gap-4 mt-3"></div>
-  </main>
+      <p id="count" class="text-sm mut mt-5"></p>
+      <div id="list" class="grid md:grid-cols-2 gap-4 mt-3"></div>
+    </main>
 
-  <div id="app-footer"></div>
+    <div id="app-footer"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/shared/data.js"></script>
-  <script src="../../js/shared/utils.js"></script>
-  <script src="../../js/shared/geo.js"></script>
-  <script src="../../js/shared/api.js"></script>
-  <script src="../../js/shared/layout.js"></script>
-  <script src="../../js/free/browse.js"></script>
-  <script>SG.layout.init();</script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/shared/data.js"></script>
+    <script src="../../js/shared/utils.js"></script>
+    <script src="../../js/shared/geo.js"></script>
+    <script src="../../js/shared/api.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+    <script src="../../js/free/browse.js"></script>
+    <script>
+      SG.layout.init();
+    </script>
+  </body>
 </html>
