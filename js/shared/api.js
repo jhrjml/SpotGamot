@@ -2,9 +2,13 @@ window.SG = window.SG || {};
 
 (function () {
   const cfg = window.SG_CONFIG || {};
-  const configured = Boolean(window.supabase && cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-"));
+  const configured = Boolean(
+    window.supabase && cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-"),
+  );
   if (!configured) {
-    console.error("SpotGamot: check js/config.js (URL + publishable key) and ensure the Supabase SDK loads first.");
+    console.error(
+      "SpotGamot: check js/config.js (URL + publishable key) and ensure the Supabase SDK loads first.",
+    );
   }
 
   // No-op lock prevents session checks from deadlocking across multiple open tabs.
@@ -14,8 +18,8 @@ window.SG = window.SG || {};
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,
-          lock: async (name, acquireTimeout, fn) => await fn()
-        }
+          lock: async (name, acquireTimeout, fn) => await fn(),
+        },
       })
     : null;
 
@@ -26,21 +30,23 @@ window.SG = window.SG || {};
   const HOME = {
     customer: "pages/free/browse.html",
     pharmacy: "pages/pharmacy/dashboard.html",
-    owner: "pages/owner/dashboard.html"
+    owner: "pages/owner/dashboard.html",
   };
 
   function getMetadataRole(user) {
     const raw =
-      user && user.user_metadata && (user.user_metadata.role || user.user_metadata.account_type);
+      user &&
+      user.user_metadata &&
+      (user.user_metadata.role || user.user_metadata.account_type);
     return ["customer", "pharmacy", "owner"].includes(raw) ? raw : "customer";
   }
 
   function isSubActive(sub) {
     return Boolean(
       sub &&
-        sub.status === "active" &&
-        sub.current_period_end &&
-        new Date(sub.current_period_end) > new Date()
+      sub.status === "active" &&
+      sub.current_period_end &&
+      new Date(sub.current_period_end) > new Date(),
     );
   }
 
@@ -82,13 +88,17 @@ window.SG = window.SG || {};
 
       // 3. Fallback to Supabase Auth user_metadata
       const meta = this.user.user_metadata || {};
-      if (meta.is_premium && meta.premium_until && new Date(meta.premium_until) > new Date()) {
+      if (
+        meta.is_premium &&
+        meta.premium_until &&
+        new Date(meta.premium_until) > new Date()
+      ) {
         return {
           kind: "premium",
           billing: meta.premium_billing || "monthly",
           status: "active",
           current_period_end: meta.premium_until,
-          provider_ref: meta.premium_ref || null
+          provider_ref: meta.premium_ref || null,
         };
       }
 
@@ -104,19 +114,25 @@ window.SG = window.SG || {};
 
       const fallbackRole = getMetadataRole(this.user);
       const fallbackName =
-        (this.user.user_metadata && (this.user.user_metadata.full_name || this.user.user_metadata.name)) ||
+        (this.user.user_metadata &&
+          (this.user.user_metadata.full_name ||
+            this.user.user_metadata.name)) ||
         (this.user.email ? this.user.email.split("@")[0] : "User");
 
       try {
         const [profRes, serverSub] = await Promise.all([
-          client.from("profiles").select("role, full_name").eq("id", this.user.id).maybeSingle(),
-          this._fetchSubscriptionFromServer()
+          client
+            .from("profiles")
+            .select("role, full_name")
+            .eq("id", this.user.id)
+            .maybeSingle(),
+          this._fetchSubscriptionFromServer(),
         ]);
 
         if (profRes.data) {
           this.profile = {
             role: profRes.data.role || fallbackRole,
-            full_name: profRes.data.full_name || fallbackName
+            full_name: profRes.data.full_name || fallbackName,
           };
         } else {
           this.profile = { role: fallbackRole, full_name: fallbackName };
@@ -125,8 +141,12 @@ window.SG = window.SG || {};
               const { data: created } = await client
                 .from("profiles")
                 .upsert(
-                  { id: this.user.id, full_name: fallbackName, role: fallbackRole },
-                  { onConflict: "id" }
+                  {
+                    id: this.user.id,
+                    full_name: fallbackName,
+                    role: fallbackRole,
+                  },
+                  { onConflict: "id" },
                 )
                 .select("role, full_name")
                 .maybeSingle();
@@ -137,7 +157,10 @@ window.SG = window.SG || {};
 
         if (isSubActive(serverSub)) {
           this.subscription = serverSub;
-          localStorage.setItem("sg_prem_" + this.user.id, JSON.stringify(serverSub));
+          localStorage.setItem(
+            "sg_prem_" + this.user.id,
+            JSON.stringify(serverSub),
+          );
         } else {
           const localSub = localStorage.getItem("sg_prem_" + this.user.id);
           if (localSub) {
@@ -148,7 +171,7 @@ window.SG = window.SG || {};
                 try {
                   await client.rpc("activate_premium", {
                     p_billing: parsed.billing || "monthly",
-                    p_provider_ref: parsed.provider_ref || null
+                    p_provider_ref: parsed.provider_ref || null,
                   });
                 } catch (_) {}
               }
@@ -183,13 +206,17 @@ window.SG = window.SG || {};
       if (isSubActive(this.subscription)) return true;
 
       const meta = this.user.user_metadata || {};
-      if (meta.is_premium && meta.premium_until && new Date(meta.premium_until) > new Date()) {
+      if (
+        meta.is_premium &&
+        meta.premium_until &&
+        new Date(meta.premium_until) > new Date()
+      ) {
         this.subscription = {
           kind: "premium",
           billing: meta.premium_billing || "monthly",
           status: "active",
           current_period_end: meta.premium_until,
-          provider_ref: meta.premium_ref || null
+          provider_ref: meta.premium_ref || null,
         };
         return true;
       }
@@ -215,21 +242,29 @@ window.SG = window.SG || {};
       const serverSub = await this._fetchSubscriptionFromServer();
       if (isSubActive(serverSub)) {
         this.subscription = serverSub;
-        localStorage.setItem("sg_prem_" + this.user.id, JSON.stringify(serverSub));
+        localStorage.setItem(
+          "sg_prem_" + this.user.id,
+          JSON.stringify(serverSub),
+        );
         return true;
       }
       return false;
     },
 
     async updateFullName(fullName) {
-      if (!this.user || !client) return { error: { message: "Not logged in." } };
+      if (!this.user || !client)
+        return { error: { message: "Not logged in." } };
       const clean = String(fullName || "").trim();
       if (!clean) return { error: { message: "Name cannot be empty." } };
 
-      const { error } = await client.from("profiles").update({ full_name: clean }).eq("id", this.user.id);
+      const { error } = await client
+        .from("profiles")
+        .update({ full_name: clean })
+        .eq("id", this.user.id);
       if (error) return { error };
 
-      if (!this.profile) this.profile = { role: this.role() || "customer", full_name: clean };
+      if (!this.profile)
+        this.profile = { role: this.role() || "customer", full_name: clean };
       else this.profile.full_name = clean;
 
       try {
@@ -238,8 +273,70 @@ window.SG = window.SG || {};
       return { ok: true };
     },
 
+    async cancelPremium() {
+      if (!this.user || !client)
+        return { error: { message: "Not logged in." } };
+      const uid = this.user.id;
+      let dbError = null;
+
+      // 1. Cancel on the server (SQL function, see cancel_premium.sql)
+      try {
+        const { error } = await client.rpc("cancel_premium");
+        if (error) dbError = error;
+      } catch (e) {
+        dbError = e;
+      }
+
+      // 2. Fallback: direct table update (works only if your RLS allows it)
+      if (dbError) {
+        try {
+          const { error } = await client
+            .from("subscriptions")
+            .update({ status: "cancelled" })
+            .eq("user_id", uid)
+            .eq("kind", "premium");
+          if (!error) dbError = null;
+        } catch (_) {}
+      }
+
+      // 3. Clear the Auth metadata + local copy so Premium is not re-activated on next login
+      try {
+        await client.auth.updateUser({
+          data: {
+            is_premium: false,
+            premium_until: null,
+            premium_billing: null,
+            premium_ref: null,
+          },
+        });
+      } catch (_) {}
+      try {
+        localStorage.removeItem("sg_prem_" + uid);
+      } catch (_) {}
+      if (this.user.user_metadata) {
+        this.user.user_metadata.is_premium = false;
+        this.user.user_metadata.premium_until = null;
+      }
+      this.subscription = null;
+
+      if (dbError) {
+        console.warn(
+          "cancel_premium failed on the server:",
+          dbError.message || dbError,
+        );
+        return {
+          error: {
+            message:
+              "Premium was turned off here, but the server could not be updated. Run cancel_premium.sql in Supabase.",
+          },
+        };
+      }
+      return { ok: true };
+    },
+
     async upgradeToPremium(billing = "monthly", paymentRef = "") {
-      if (!this.user || !client) return { error: { message: "Not logged in." } };
+      if (!this.user || !client)
+        return { error: { message: "Not logged in." } };
       const bill = billing === "yearly" ? "yearly" : "monthly";
       const days = bill === "yearly" ? 365 : 30;
       const periodEnd = new Date(Date.now() + days * 86400000).toISOString();
@@ -247,7 +344,7 @@ window.SG = window.SG || {};
 
       let rpcRes = await client.rpc("activate_premium", {
         p_billing: bill,
-        p_provider_ref: cleanRef
+        p_provider_ref: cleanRef,
       });
 
       if (rpcRes.error) {
@@ -264,8 +361,8 @@ window.SG = window.SG || {};
             is_premium: true,
             premium_billing: bill,
             premium_until: periodEnd,
-            premium_ref: cleanRef
-          }
+            premium_ref: cleanRef,
+          },
         });
       } catch (_) {}
 
@@ -274,7 +371,7 @@ window.SG = window.SG || {};
         billing: bill,
         status: "active",
         current_period_end: periodEnd,
-        provider_ref: cleanRef
+        provider_ref: cleanRef,
       };
       localStorage.setItem("sg_prem_" + this.user.id, JSON.stringify(sub));
       this.subscription = sub;
@@ -338,11 +435,14 @@ window.SG = window.SG || {};
           notes: r.notes || "",
           status: r.status || "ready",
           expires_at: r.expires_at,
-          created_at: r.created_at
+          created_at: r.created_at,
         }));
 
         const seenCodes = new Set(dbItems.map((i) => i.code));
-        const merged = [...dbItems, ...localList.filter((i) => !seenCodes.has(i.code))];
+        const merged = [
+          ...dbItems,
+          ...localList.filter((i) => !seenCodes.has(i.code)),
+        ];
         this.reservations = merged;
         return merged;
       }
@@ -352,9 +452,15 @@ window.SG = window.SG || {};
     },
 
     async createReservation({ drugstoreId, medicineId, quantity, notes = "" }) {
-      if (!this.user || !client) return { error: { message: "Please log in first." } };
+      if (!this.user || !client)
+        return { error: { message: "Please log in first." } };
       const isPrem = await this.ensurePremium();
-      if (!isPrem) return { error: { message: "SpotGamot Premium is required to reserve medicine." } };
+      if (!isPrem)
+        return {
+          error: {
+            message: "SpotGamot Premium is required to reserve medicine.",
+          },
+        };
 
       const sid = Number(drugstoreId);
       const mid = Number(medicineId);
@@ -366,7 +472,9 @@ window.SG = window.SG || {};
       const slot = store && store.stock ? store.stock[mid] : null;
 
       if (!med || !store || !slot || Number(slot.q) < qty) {
-        return { error: { message: "Insufficient stock available at this pharmacy." } };
+        return {
+          error: { message: "Insufficient stock available at this pharmacy." },
+        };
       }
 
       const unitPrice = Number(slot.p || 0);
@@ -378,20 +486,25 @@ window.SG = window.SG || {};
         try {
           await client.rpc("activate_premium", {
             p_billing: this.subscription.billing || "monthly",
-            p_provider_ref: this.subscription.provider_ref || null
+            p_provider_ref: this.subscription.provider_ref || null,
           });
         } catch (_) {}
       }
 
-      const { data: rpcData, error: rpcErr } = await client.rpc("create_reservation", {
-        p_drugstore_id: sid,
-        p_medicine_id: mid,
-        p_quantity: qty,
-        p_notes: cleanNotes || null
-      });
+      const { data: rpcData, error: rpcErr } = await client.rpc(
+        "create_reservation",
+        {
+          p_drugstore_id: sid,
+          p_medicine_id: mid,
+          p_quantity: qty,
+          p_notes: cleanNotes || null,
+        },
+      );
 
       if (rpcErr && !/function .*create_reservation/i.test(rpcErr.message)) {
-        return { error: { message: rpcErr.message || "Could not reserve stock." } };
+        return {
+          error: { message: rpcErr.message || "Could not reserve stock." },
+        };
       }
 
       const created = Array.isArray(rpcData) ? rpcData[0] : rpcData;
@@ -412,7 +525,7 @@ window.SG = window.SG || {};
         notes: cleanNotes,
         status: "ready",
         expires_at: (created && created.expires_at) || expiresAt,
-        created_at: new Date().toISOString()
+        created_at: new Date().toISOString(),
       };
 
       slot.q = Math.max(0, Number(slot.q) - qty);
@@ -426,21 +539,27 @@ window.SG = window.SG || {};
     },
 
     async cancelReservation(reservationId, code) {
-      if (!this.user || !client) return { error: { message: "Not logged in." } };
+      if (!this.user || !client)
+        return { error: { message: "Not logged in." } };
 
       const target = this.reservations.find(
-        (r) => String(r.id) === String(reservationId) || (code && r.code === code)
+        (r) =>
+          String(r.id) === String(reservationId) || (code && r.code === code),
       );
 
       if (reservationId) {
         try {
-          await client.rpc("cancel_reservation", { p_reservation_id: String(reservationId) });
+          await client.rpc("cancel_reservation", {
+            p_reservation_id: String(reservationId),
+          });
         } catch (_) {}
       }
 
       if (target && ["ready", "reserved"].includes(target.status)) {
         target.status = "cancelled";
-        const store = (SG.stores || []).find((s) => Number(s.id) === Number(target.drugstore_id));
+        const store = (SG.stores || []).find(
+          (s) => Number(s.id) === Number(target.drugstore_id),
+        );
         if (store && store.stock && store.stock[target.medicine_id]) {
           store.stock[target.medicine_id].q += Number(target.quantity || 0);
         }
@@ -449,7 +568,7 @@ window.SG = window.SG || {};
       const localList = this._readLocalReservations().map((r) =>
         String(r.id) === String(reservationId) || (code && r.code === code)
           ? { ...r, status: "cancelled" }
-          : r
+          : r,
       );
       this._writeLocalReservations(localList);
       await this.loadReservations();
@@ -457,8 +576,17 @@ window.SG = window.SG || {};
     },
 
     // ----- Account actions -----
-    async signUp({ email, password, fullName, accountType = "customer", next }) {
-      if (!configured || !client) return { error: { message: "Authentication service is not configured." } };
+    async signUp({
+      email,
+      password,
+      fullName,
+      accountType = "customer",
+      next,
+    }) {
+      if (!configured || !client)
+        return {
+          error: { message: "Authentication service is not configured." },
+        };
       const back =
         new URL(getRoot() + "pages/auth/login.html", location.href).href +
         (next ? "?next=" + encodeURIComponent(next) : "");
@@ -469,14 +597,18 @@ window.SG = window.SG || {};
         options: {
           data: {
             full_name: fullName,
-            account_type: accountType
+            account_type: accountType,
           },
-          emailRedirectTo: back
-        }
+          emailRedirectTo: back,
+        },
       });
 
       if (res.error) return { error: res.error };
-      if (res.data.user && res.data.user.identities && res.data.user.identities.length === 0) {
+      if (
+        res.data.user &&
+        res.data.user.identities &&
+        res.data.user.identities.length === 0
+      ) {
         return { error: { message: "already registered" } };
       }
       if (res.data.session) {
@@ -486,8 +618,14 @@ window.SG = window.SG || {};
     },
 
     async signIn(email, password) {
-      if (!configured || !client) return { error: { message: "Authentication service is not configured." } };
-      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (!configured || !client)
+        return {
+          error: { message: "Authentication service is not configured." },
+        };
+      const { data, error } = await client.auth.signInWithPassword({
+        email,
+        password,
+      });
       if (error) return { error };
       await this.load(data.session);
       return { role: this.role() };
@@ -496,10 +634,21 @@ window.SG = window.SG || {};
     async signOut() {
       if (client) {
         try {
-          await client.auth.signOut();
+          // Don't wait forever if the network call hangs
+          await Promise.race([
+            client.auth.signOut(),
+            new Promise((resolve) => setTimeout(resolve, 4000)),
+          ]);
         } catch (e) {
           console.error("Sign out error:", e);
         }
+        // If the server call failed, Supabase keeps the saved session. Remove it ourselves
+        // so the landing page really shows the logged-out view.
+        try {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("sb-") && k.includes("-auth-token"))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
       }
       this.user = null;
       this.profile = null;
@@ -509,18 +658,28 @@ window.SG = window.SG || {};
     },
 
     async sendReset(email) {
-      if (!configured || !client) return { error: { message: "Authentication service is not configured." } };
-      const to = new URL(getRoot() + "pages/auth/forgot.html", location.href).href;
+      if (!configured || !client)
+        return {
+          error: { message: "Authentication service is not configured." },
+        };
+      const to = new URL(getRoot() + "pages/auth/forgot.html", location.href)
+        .href;
       return client.auth.resetPasswordForEmail(email, { redirectTo: to });
     },
 
     async setPassword(password) {
-      if (!configured || !client) return { error: { message: "Authentication service is not configured." } };
+      if (!configured || !client)
+        return {
+          error: { message: "Authentication service is not configured." },
+        };
       return client.auth.updateUser({ password });
     },
 
     safeNext(n) {
-      return typeof n === "string" && /^pages\/[\w\-\/]+\.html(\?[\w=&%.\-]*)?$/.test(n) ? n : null;
+      return typeof n === "string" &&
+        /^pages\/[\w\-\/]+\.html(\?[\w=&%.\-]*)?$/.test(n)
+        ? n
+        : null;
     },
 
     goHome(next) {
@@ -530,8 +689,10 @@ window.SG = window.SG || {};
 
       if (safe) {
         if (r === "owner" && safe.startsWith("pages/owner/")) target = safe;
-        else if (r === "pharmacy" && safe.startsWith("pages/pharmacy/")) target = safe;
-        else if (r === "customer" && safe.startsWith("pages/free/")) target = safe;
+        else if (r === "pharmacy" && safe.startsWith("pages/pharmacy/"))
+          target = safe;
+        else if (r === "customer" && safe.startsWith("pages/free/"))
+          target = safe;
       }
 
       location.href = getRoot() + target;
@@ -545,13 +706,18 @@ window.SG = window.SG || {};
     guard(roles) {
       document.documentElement.style.visibility = "hidden";
       const toLogin = () =>
-        location.replace(getRoot() + "pages/auth/login.html?next=" + encodeURIComponent(this.currentPath()));
+        location.replace(
+          getRoot() +
+            "pages/auth/login.html?next=" +
+            encodeURIComponent(this.currentPath()),
+        );
       const timer = setTimeout(toLogin, 8000);
       this.ready
         .then(() => {
           clearTimeout(timer);
           if (!this.user) toLogin();
-          else if (roles && !roles.includes(this.role())) location.replace(getRoot() + HOME[this.role()]);
+          else if (roles && !roles.includes(this.role()))
+            location.replace(getRoot() + HOME[this.role()]);
           else document.documentElement.style.visibility = "";
         })
         .catch(() => {
@@ -564,21 +730,29 @@ window.SG = window.SG || {};
       if (SG.layout && SG.layout.refreshAccount) {
         await SG.layout.refreshAccount();
       }
-    }
+    },
   };
 
   if (client) {
-    const check = client.auth.getSession().then(({ data }) => SG.auth.load(data.session));
+    const check = client.auth
+      .getSession()
+      .then(({ data }) => SG.auth.load(data.session));
     const giveUp = new Promise((resolve) =>
       setTimeout(() => {
         console.warn("Login check timed out");
         resolve();
-      }, 15000)
+      }, 15000),
     );
-    SG.auth.ready = Promise.race([check, giveUp]).catch((e) => console.error("Login check failed", e));
+    SG.auth.ready = Promise.race([check, giveUp]).catch((e) =>
+      console.error("Login check failed", e),
+    );
 
     client.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" || event === "USER_UPDATED" || event === "TOKEN_REFRESHED") {
+      if (
+        event === "SIGNED_IN" ||
+        event === "USER_UPDATED" ||
+        event === "TOKEN_REFRESHED"
+      ) {
         if (session && session.user) {
           SG.auth.user = session.user;
           SG.auth.paintAccount();
@@ -603,7 +777,12 @@ window.SG = window.SG || {};
   let channelStarted = false;
 
   function calcKm(lat1, lng1, lat2, lng2) {
-    if ([lat1, lng1, lat2, lng2].some((v) => typeof v !== "number" || Number.isNaN(v))) return 0;
+    if (
+      [lat1, lng1, lat2, lng2].some(
+        (v) => typeof v !== "number" || Number.isNaN(v),
+      )
+    )
+      return 0;
     const R = 6371;
     const dLat = ((lat2 - lat1) * Math.PI) / 180;
     const dLng = ((lng2 - lng1) * Math.PI) / 180;
@@ -612,7 +791,9 @@ window.SG = window.SG || {};
       Math.cos((lat1 * Math.PI) / 180) *
         Math.cos((lat2 * Math.PI) / 180) *
         Math.sin(dLng / 2) ** 2;
-    return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1));
+    return Number(
+      (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1),
+    );
   }
 
   function refreshDistances() {
@@ -634,7 +815,9 @@ window.SG = window.SG || {};
       const current = medSelect.value !== "0" ? medSelect.value : qsMed || "0";
       medSelect.innerHTML =
         `<option value="0">Any medicine (show all drugstores)</option>` +
-        SG.meds.map((m) => `<option value="${m.id}">${SG.esc(m.name)}</option>`).join("");
+        SG.meds
+          .map((m) => `<option value="${m.id}">${SG.esc(m.name)}</option>`)
+          .join("");
       if ([...medSelect.options].some((o) => o.value === current)) {
         medSelect.value = current;
       }
@@ -653,16 +836,28 @@ window.SG = window.SG || {};
     if (!sb) return;
 
     const [medsRes, storesRes, stockRes] = await Promise.all([
-      sb.from("medicines").select("id, name, generic, category, rx, description").order("id"),
+      sb
+        .from("medicines")
+        .select("id, name, generic, category, rx, description")
+        .order("id"),
       sb
         .from("drugstores_v")
-        .select("id, name, license_no, area, address, lat, lng, opens, closes, status")
+        .select(
+          "id, name, license_no, area, address, lat, lng, opens, closes, status",
+        )
         .eq("status", "active"),
-      sb.from("stock").select("drugstore_id, medicine_id, quantity, reserved, price, updated_at")
+      sb
+        .from("stock")
+        .select(
+          "drugstore_id, medicine_id, quantity, reserved, price, updated_at",
+        ),
     ]);
 
     if (medsRes.error || storesRes.error || stockRes.error) {
-      console.error("[SpotGamot] Supabase sync failed:", medsRes.error || storesRes.error || stockRes.error);
+      console.error(
+        "[SpotGamot] Supabase sync failed:",
+        medsRes.error || storesRes.error || stockRes.error,
+      );
       return;
     }
 
@@ -673,7 +868,7 @@ window.SG = window.SG || {};
         generic: m.generic || "",
         category: m.category || "General",
         rx: Boolean(m.rx),
-        desc: m.description || ""
+        desc: m.description || "",
       }));
       SG.meds.splice(0, SG.meds.length, ...liveMeds);
     }
@@ -688,7 +883,7 @@ window.SG = window.SG || {};
         if (!stockByStore.has(sid)) stockByStore.set(sid, {});
         stockByStore.get(sid)[mid] = {
           q: Math.max(0, Number(row.quantity || 0) - Number(row.reserved || 0)),
-          p: Number(row.price || 0)
+          p: Number(row.price || 0),
         };
 
         if (row.updated_at) {
@@ -705,7 +900,9 @@ window.SG = window.SG || {};
         const lat = Number(d.lat);
         const lng = Number(d.lng);
         const lastTs = latestUpdateByStore.get(sid);
-        const updatedMin = lastTs ? Math.max(0, Math.round((Date.now() - lastTs) / 60000)) : 0;
+        const updatedMin = lastTs
+          ? Math.max(0, Math.round((Date.now() - lastTs) / 60000))
+          : 0;
         const is24 = !d.opens || !d.closes;
         const openStr = is24 ? "00:00" : String(d.opens).slice(0, 5);
         const closeStr = is24 ? "23:59" : String(d.closes).slice(0, 5);
@@ -725,7 +922,7 @@ window.SG = window.SG || {};
           closes: closeStr,
           updatedMin,
           km: calcKm(pos.lat, pos.lng, lat, lng),
-          stock: stockByStore.get(sid) || {}
+          stock: stockByStore.get(sid) || {},
         };
       });
 
@@ -739,8 +936,16 @@ window.SG = window.SG || {};
     if (!sb || channelStarted) return;
     channelStarted = true;
     sb.channel("sg-public-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "stock" }, () => syncFromSupabase())
-      .on("postgres_changes", { event: "*", schema: "public", table: "drugstores" }, () => syncFromSupabase())
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "stock" },
+        () => syncFromSupabase(),
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "drugstores" },
+        () => syncFromSupabase(),
+      )
       .subscribe();
   }
 

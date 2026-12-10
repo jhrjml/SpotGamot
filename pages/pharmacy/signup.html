@@ -1,118 +1,331 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register your drugstore – SpotGamot</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="../../css/styles.css">
-</head>
-<body data-root="../../" data-page="psignup" data-area="public" data-geo="off">
-  <div id="app-header"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register your drugstore – SpotGamot</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body
+    data-root="../../"
+    data-page="psignup"
+    data-area="public"
+    data-geo="off"
+  >
+    <div id="app-header"></div>
 
-  <main class="max-w-3xl w-full mx-auto px-4 py-10 md:py-14">
-    <div id="wrap" class="card p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="pill">🏪 Pharmacy partner onboarding</span>
-        <span class="text-xs mut">Step 2 of 2 · Store profile</span>
-      </div>
-      <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-3">Register your drugstore</h1>
-      <p class="mut text-sm mt-1">Submit your pharmacy details and FDA/LTO license. Once verified by our team, your live inventory appears to nearby customers.</p>
-
-      <form id="f" class="mt-6 space-y-5">
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="text-sm font-semibold block mb-1.5" for="name">Drugstore name</label>
-            <input id="name" class="inp" placeholder="e.g. Botica San Jose" required>
-          </div>
-          <div>
-            <label class="text-sm font-semibold block mb-1.5" for="license">FDA / LTO license number</label>
-            <input id="license" class="inp" placeholder="e.g. LTO-300000123456" required>
-          </div>
+    <main class="max-w-3xl w-full mx-auto px-4 py-10 md:py-14">
+      <div id="wrap" class="card p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="pill">🏪 Pharmacy partner onboarding</span>
+          <span class="text-xs mut">Step 2 of 2 · Store profile</span>
         </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-3">
+          Register your drugstore
+        </h1>
+        <p class="mut text-sm mt-1">
+          Submit your pharmacy details and FDA/LTO license, and pay your plan
+          fee. Once verified by our team, your live inventory appears to nearby
+          customers.
+        </p>
 
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="text-sm font-semibold block mb-1.5" for="area">City / District</label>
-            <input id="area" class="inp" placeholder="e.g. Ermita, Manila" required>
-          </div>
-          <div>
-            <label class="text-sm font-semibold block mb-1.5" for="address">Street address</label>
-            <input id="address" class="inp" placeholder="e.g. 123 M.H. del Pilar St." required>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-2xl border space-y-3" style="background:var(--bg);border-color:var(--line)">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <form id="f" class="mt-6 space-y-5">
+          <div class="grid md:grid-cols-2 gap-4">
             <div>
-              <span class="text-sm font-bold block">Pin exact storefront location</span>
-              <span id="pinStatus" class="text-xs mut">Click anywhere on the map to drop your pharmacy pin.</span>
+              <label class="text-sm font-semibold block mb-1.5" for="name"
+                >Drugstore name</label
+              >
+              <input
+                id="name"
+                class="inp"
+                placeholder="e.g. Botica San Jose"
+                required
+              />
             </div>
-            <button type="button" id="useMyLoc" class="btn2 text-xs py-1.5 px-3">Use current GPS</button>
+            <div>
+              <label class="text-sm font-semibold block mb-1.5" for="license"
+                >FDA / LTO license number</label
+              >
+              <input
+                id="license"
+                class="inp"
+                placeholder="e.g. LTO-300000123456"
+                required
+              />
+            </div>
           </div>
-          <div id="pinMap" class="map rounded-xl overflow-hidden border" style="height:250px;border-color:var(--line)"></div>
-        </div>
 
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl border space-y-3" style="background:var(--bg);border-color:var(--line)">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold">Operating hours</span>
-              <label class="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="h24"> Open 24 hours
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-semibold block mb-1.5" for="area"
+                >City / District</label
+              >
+              <input
+                id="area"
+                class="inp"
+                placeholder="e.g. Ermita, Manila"
+                required
+              />
+            </div>
+            <div>
+              <label class="text-sm font-semibold block mb-1.5" for="address"
+                >Street address</label
+              >
+              <input
+                id="address"
+                class="inp"
+                placeholder="e.g. 123 M.H. del Pilar St."
+                required
+              />
+            </div>
+          </div>
+
+          <div
+            class="p-4 rounded-2xl border space-y-3"
+            style="background: var(--bg); border-color: var(--line)"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-sm font-bold block"
+                  >Pin exact storefront location</span
+                >
+                <span id="pinStatus" class="text-xs mut"
+                  >Click anywhere on the map to drop your pharmacy pin.</span
+                >
+              </div>
+              <button
+                type="button"
+                id="useMyLoc"
+                class="btn2 text-xs py-1.5 px-3"
+              >
+                Use current GPS
+              </button>
+            </div>
+            <div
+              id="pinMap"
+              class="map rounded-xl overflow-hidden border"
+              style="height: 250px; border-color: var(--line)"
+            ></div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div
+              class="p-4 rounded-2xl border space-y-3"
+              style="background: var(--bg); border-color: var(--line)"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold">Operating hours</span>
+                <label
+                  class="text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <input type="checkbox" id="h24" /> Open 24 hours
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-xs mut block mb-1" for="open"
+                    >Opens at</label
+                  >
+                  <input
+                    type="time"
+                    id="open"
+                    class="inp"
+                    value="08:00"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="text-xs mut block mb-1" for="close"
+                    >Closes at</label
+                  >
+                  <input
+                    type="time"
+                    id="close"
+                    class="inp"
+                    value="21:00"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-4 rounded-2xl border space-y-2.5"
+              style="background: var(--bg); border-color: var(--line)"
+            >
+              <span class="text-sm font-bold block"
+                >Partner subscription plan</span
+              >
+              <label
+                class="chip flex items-center justify-between cursor-pointer on"
+                id="b-monthly"
+              >
+                <span class="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="billing"
+                    value="monthly"
+                    class="sr-only"
+                    checked
+                  />
+                  <span>Monthly</span>
+                </span>
+                <span class="font-extrabold"
+                  >₱1,499<span class="text-xs font-normal mut">/mo</span></span
+                >
+              </label>
+              <label
+                class="chip flex items-center justify-between cursor-pointer"
+                id="b-yearly"
+              >
+                <span class="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="billing"
+                    value="yearly"
+                    class="sr-only"
+                  />
+                  <span>Yearly <span class="pill ml-1">Save 17%</span></span>
+                </span>
+                <span class="font-extrabold"
+                  >₱14,990<span class="text-xs font-normal mut">/yr</span></span
+                >
               </label>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+          </div>
+
+          <div
+            id="paySection"
+            class="p-4 rounded-2xl border space-y-3"
+            style="background: var(--bg); border-color: var(--line)"
+          >
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <label class="text-xs mut block mb-1" for="open">Opens at</label>
-                <input type="time" id="open" class="inp" value="08:00" required>
+                <span class="text-sm font-bold block">Payment</span>
+                <span class="text-xs mut"
+                  >Your plan fee is paid with your application. It is refunded
+                  if the admin rejects it.</span
+                >
               </div>
+              <span
+                id="payTotal"
+                class="text-lg font-extrabold br whitespace-nowrap"
+                >₱1,499</span
+              >
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                class="chip on justify-center"
+                data-method="GCash"
+              >
+                GCash
+              </button>
+              <button
+                type="button"
+                class="chip justify-center"
+                data-method="Card"
+              >
+                Credit / debit card
+              </button>
+            </div>
+
+            <div id="payGcash">
+              <label class="text-xs font-bold block mb-1.5" for="payGcashNo"
+                >GCash mobile number</label
+              >
+              <input
+                id="payGcashNo"
+                class="inp"
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="09XXXXXXXXX"
+                autocomplete="off"
+              />
+            </div>
+
+            <div id="payCard" class="hidden space-y-3">
               <div>
-                <label class="text-xs mut block mb-1" for="close">Closes at</label>
-                <input type="time" id="close" class="inp" value="21:00" required>
+                <label class="text-xs font-bold block mb-1.5" for="payCardNo"
+                  >Card number</label
+                >
+                <input
+                  id="payCardNo"
+                  class="inp"
+                  inputmode="numeric"
+                  maxlength="19"
+                  placeholder="1234 5678 9012 3456"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs font-bold block mb-1.5" for="payExp"
+                    >Expiry (MM/YY)</label
+                  >
+                  <input
+                    id="payExp"
+                    class="inp"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="MM/YY"
+                    autocomplete="off"
+                  />
+                </div>
+                <div>
+                  <label class="text-xs font-bold block mb-1.5" for="payCvc"
+                    >CVC</label
+                  >
+                  <input
+                    id="payCvc"
+                    class="inp"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="123"
+                    autocomplete="off"
+                  />
+                </div>
               </div>
             </div>
+
+            <p class="text-[11px] mut">
+              Simulated checkout for demo purposes—no real charge is processed.
+              Full wallet or card numbers are never saved.
+            </p>
           </div>
 
-          <div class="p-4 rounded-2xl border space-y-2.5" style="background:var(--bg);border-color:var(--line)">
-            <span class="text-sm font-bold block">Partner subscription plan</span>
-            <label class="chip flex items-center justify-between cursor-pointer on" id="b-monthly">
-              <span class="flex items-center gap-2">
-                <input type="radio" name="billing" value="monthly" class="sr-only" checked>
-                <span>Monthly</span>
-              </span>
-              <span class="font-extrabold">₱1,499<span class="text-xs font-normal mut">/mo</span></span>
-            </label>
-            <label class="chip flex items-center justify-between cursor-pointer" id="b-yearly">
-              <span class="flex items-center gap-2">
-                <input type="radio" name="billing" value="yearly" class="sr-only">
-                <span>Yearly <span class="pill ml-1">Save 17%</span></span>
-              </span>
-              <span class="font-extrabold">₱14,990<span class="text-xs font-normal mut">/yr</span></span>
-            </label>
-          </div>
-        </div>
+          <p id="err" class="alert-err" role="alert"></p>
 
-        <p id="err" class="alert-err" role="alert"></p>
+          <button id="submit" type="submit" class="btn w-full py-3 text-base">
+            Submit drugstore application
+          </button>
+        </form>
+      </div>
+    </main>
 
-        <button id="submit" type="submit" class="btn w-full py-3 text-base">Submit drugstore application</button>
-      </form>
-    </div>
-  </main>
+    <div id="app-footer"></div>
 
-  <div id="app-footer"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/shared/data.js"></script>
-  <script src="../../js/shared/utils.js"></script>
-  <script src="../../js/shared/geo.js"></script>
-  <script src="../../js/shared/api.js"></script>
-  <script>SG.auth.guard();</script>
-  <script src="../../js/shared/layout.js"></script>
-  <script src="../../js/pharmacy/store.js"></script>
-  <script src="../../js/pharmacy/signup.js"></script>
-  <script>SG.layout.init();</script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/shared/data.js"></script>
+    <script src="../../js/shared/utils.js"></script>
+    <script src="../../js/shared/geo.js"></script>
+    <script src="../../js/shared/api.js"></script>
+    <script>
+      SG.auth.guard();
+    </script>
+    <script src="../../js/shared/layout.js"></script>
+    <script src="../../js/pharmacy/store.js"></script>
+    <script src="../../js/pharmacy/signup.js"></script>
+    <script>
+      SG.layout.init();
+    </script>
+  </body>
 </html>

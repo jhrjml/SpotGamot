@@ -6,7 +6,9 @@ window.SG = window.SG || {};
   const area = () => document.body.dataset.area || "public";
 
   // Gate all customer/free service pages behind sign-up / login
-  const isGatedFreePage = /\/pages\/free\/[\w-]+\.html$/i.test(location.pathname);
+  const isGatedFreePage = /\/pages\/free\/[\w-]+\.html$/i.test(
+    location.pathname,
+  );
   if (isGatedFreePage) {
     document.documentElement.style.visibility = "hidden";
   }
@@ -15,8 +17,12 @@ window.SG = window.SG || {};
 
   SG.session = SG.session || {
     isPremium() {
-      return Boolean(SG.auth && typeof SG.auth.isPremium === "function" && SG.auth.isPremium());
-    }
+      return Boolean(
+        SG.auth &&
+        typeof SG.auth.isPremium === "function" &&
+        SG.auth.isPremium(),
+      );
+    },
   };
 
   SG.openUpgradeModal = () => openUpgradeModal();
@@ -55,22 +61,49 @@ window.SG = window.SG || {};
 
     if (area() === "pharmacy") {
       return [
-        link("pages/pharmacy/dashboard.html", "Pharmacy dashboard", "pharmacy-dash"),
-        link("pages/pharmacy/reservations.html", "Reservations", "pharmacy-res")
+        link(
+          "pages/pharmacy/dashboard.html",
+          "Pharmacy dashboard",
+          "pharmacy-dash",
+        ),
+        link(
+          "pages/pharmacy/reservations.html",
+          "Reservations",
+          "pharmacy-res",
+        ),
       ].join("");
     }
 
     if (area() === "owner") {
       return [
-        link("pages/owner/dashboard.html", "Admin console", "owner-dash")
+        link("pages/owner/dashboard.html", "Admin console", "owner-dash"),
       ].join("");
+    }
+
+    // Signed-in pharmacy / owner accounts never see customer links, even on public-area pages (e.g. drugstore signup)
+    if (loggedIn && role === "pharmacy") {
+      return [
+        link(
+          "pages/pharmacy/dashboard.html",
+          "Pharmacy dashboard",
+          "pharmacy-dash",
+        ),
+        link(
+          "pages/pharmacy/reservations.html",
+          "Reservations",
+          "pharmacy-res",
+        ),
+      ].join("");
+    }
+    if (loggedIn && role === "owner") {
+      return link("pages/owner/dashboard.html", "Admin console", "owner-dash");
     }
 
     // Logged-out visitors only see Home & How it works
     if (!loggedIn) {
       return [
         link("index.html", "Home", "home"),
-        `<a href="${r}index.html#how-it-works" class="px-3 py-1.5 rounded-xl text-sm font-semibold mut hover:opacity-80 transition">How it works</a>`
+        `<a href="${r}index.html#how-it-works" class="px-3 py-1.5 rounded-xl text-sm font-semibold mut hover:opacity-80 transition">How it works</a>`,
       ].join("");
     }
 
@@ -78,11 +111,13 @@ window.SG = window.SG || {};
     const links = [
       link("pages/free/browse.html", "Find medicine", "browse"),
       link("pages/free/drugstores.html", "Drugstores", "drugstores"),
-      link("pages/free/map.html", "Map", "map")
+      link("pages/free/map.html", "Map", "map"),
     ];
 
     if (role === "customer" && (isPrem || SG.session.isPremium())) {
-      links.push(link("pages/free/reservations.html", "Reservations", "reservations"));
+      links.push(
+        link("pages/free/reservations.html", "Reservations", "reservations"),
+      );
     }
 
     return links.join("");
@@ -96,14 +131,14 @@ window.SG = window.SG || {};
       loggedIn && role === "pharmacy"
         ? "pages/pharmacy/dashboard.html"
         : loggedIn && role === "owner"
-        ? "pages/owner/dashboard.html"
-        : loggedIn
-        ? "pages/free/browse.html"
-        : "index.html";
+          ? "pages/owner/dashboard.html"
+          : loggedIn
+            ? "pages/free/browse.html"
+            : "index.html";
 
     header.innerHTML = `
       <header class="sticky top-0 z-30 border-b backdrop-blur bg-white/95" style="border-color:var(--line)">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div class="flex items-center gap-5 overflow-x-auto">
             <a href="${r}${brandDest}" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
               <span class="w-8 h-8 rounded-xl grid place-items-center text-white font-black text-base" style="background:var(--brand)">+</span>
@@ -128,7 +163,7 @@ window.SG = window.SG || {};
 
     footer.innerHTML = `
       <footer class="border-t mt-16 py-8 text-xs mut bg-white" style="border-color:var(--line)">
-        <div class="max-w-6xl mx-auto px-4 text-center">
+        <div class="max-w-[1600px] mx-auto px-4 text-center">
           © ${new Date().getFullYear()} <b style="color:var(--text)">SpotGamot</b> · Real-time medicine availability near you.
         </div>
       </footer>`;
@@ -166,37 +201,116 @@ window.SG = window.SG || {};
       document.body.appendChild(modal);
 
       modal.addEventListener("click", (e) => {
-        if (e.target === modal || e.target.closest("[data-close-modal='sgProfileModal']")) {
+        if (
+          e.target === modal ||
+          e.target.closest("[data-close-modal='sgProfileModal']")
+        ) {
           modal.classList.remove("open");
         }
       });
 
-      document.getElementById("sgProfileForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const errEl = document.getElementById("sgProfErr");
-        const saveBtn = document.getElementById("sgProfSave");
-        errEl.textContent = "";
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Saving…";
+      document
+        .getElementById("sgProfileForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById("sgProfErr");
+          const saveBtn = document.getElementById("sgProfSave");
+          errEl.textContent = "";
+          saveBtn.disabled = true;
+          saveBtn.textContent = "Saving…";
 
-        const res = await SG.auth.updateFullName(document.getElementById("sgProfName").value);
-        saveBtn.disabled = false;
-        saveBtn.textContent = "Save changes";
+          const res = await SG.auth.updateFullName(
+            document.getElementById("sgProfName").value,
+          );
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save changes";
 
-        if (res.error) {
-          errEl.textContent = res.error.message || "Could not update profile.";
-          return;
-        }
-        modal.classList.remove("open");
-        paintAccountClean();
-      });
+          if (res.error) {
+            errEl.textContent =
+              res.error.message || "Could not update profile.";
+            return;
+          }
+          modal.classList.remove("open");
+          paintAccountClean();
+        });
     }
 
     const user = SG.auth && SG.auth.user;
-    const currentName = (SG.auth && SG.auth.profile && SG.auth.profile.full_name) || (user && user.email) || "";
+    const currentName =
+      (SG.auth && SG.auth.profile && SG.auth.profile.full_name) ||
+      (user && user.email) ||
+      "";
     document.getElementById("sgProfName").value = currentName;
     document.getElementById("sgProfEmail").value = (user && user.email) || "";
     document.getElementById("sgProfErr").textContent = "";
+    modal.classList.add("open");
+  }
+
+  // ---------- Cancel Premium Confirmation Modal ----------
+  function openCancelPremiumModal() {
+    let modal = document.getElementById("sgCancelPremModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "sgCancelPremModal";
+      modal.className = "modal";
+      modal.innerHTML = `
+        <div class="card p-6 md:p-7 w-full max-w-md bg-white space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl grid place-items-center text-xl shrink-0" style="background:#fee2e2">⚠️</div>
+              <h3 class="text-lg font-extrabold tracking-tight">Cancel Premium?</h3>
+            </div>
+            <button type="button" data-close-modal="sgCancelPremModal" class="w-8 h-8 rounded-xl border grid place-items-center text-sm font-bold mut shrink-0" style="border-color:var(--line);background:var(--bg)" aria-label="Close">✕</button>
+          </div>
+          <p class="text-sm mut leading-relaxed">
+            You will lose Premium benefits such as online reservations and express pick-up.
+            Your existing reservations stay valid.
+          </p>
+          <p id="sgCancelPremErr" class="alert-err" role="alert"></p>
+          <div class="flex flex-wrap justify-end gap-2 pt-1">
+            <button type="button" data-close-modal="sgCancelPremModal" class="btn2 text-sm">Keep Premium</button>
+            <button id="sgCancelPremConfirm" type="button" class="btn text-sm" style="background:var(--danger);border-color:var(--danger);color:#fff">Yes, cancel Premium</button>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+
+      modal.addEventListener("click", (e) => {
+        if (
+          e.target === modal ||
+          e.target.closest("[data-close-modal='sgCancelPremModal']")
+        ) {
+          modal.classList.remove("open");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+
+      document
+        .getElementById("sgCancelPremConfirm")
+        .addEventListener("click", async () => {
+          const btn = document.getElementById("sgCancelPremConfirm");
+          const errEl = document.getElementById("sgCancelPremErr");
+          errEl.textContent = "";
+          btn.disabled = true;
+          btn.textContent = "Cancelling…";
+
+          const res = await SG.auth.cancelPremium();
+          if (res.error) {
+            errEl.textContent =
+              res.error.message || "Could not cancel Premium.";
+            btn.disabled = false;
+            btn.textContent = "Yes, cancel Premium";
+            return;
+          }
+          location.reload();
+        });
+    }
+
+    document.getElementById("sgCancelPremErr").textContent = "";
+    const b = document.getElementById("sgCancelPremConfirm");
+    b.disabled = false;
+    b.textContent = "Yes, cancel Premium";
     modal.classList.add("open");
   }
 
@@ -354,8 +468,12 @@ window.SG = window.SG || {};
             b.style.background = active ? "#f3fbf8" : "#ffffff";
             b.style.color = active ? "var(--brand)" : "var(--text)";
           });
-          document.getElementById("sgPayGcashPanel").classList.toggle("hidden", chosenMethod !== "gcash");
-          document.getElementById("sgPayCardPanel").classList.toggle("hidden", chosenMethod !== "card");
+          document
+            .getElementById("sgPayGcashPanel")
+            .classList.toggle("hidden", chosenMethod !== "gcash");
+          document
+            .getElementById("sgPayCardPanel")
+            .classList.toggle("hidden", chosenMethod !== "card");
         });
       });
 
@@ -377,7 +495,8 @@ window.SG = window.SG || {};
         const digits = cardNumEl.value.replace(/\D/g, "").slice(0, 16);
         cardNumEl.value = digits.replace(/(.{4})/g, "$1 ").trim();
         if (digits.startsWith("4")) cardBrandEl.textContent = "Visa";
-        else if (/^(5[1-5]|2[2-7])/.test(digits)) cardBrandEl.textContent = "Mastercard";
+        else if (/^(5[1-5]|2[2-7])/.test(digits))
+          cardBrandEl.textContent = "Mastercard";
         else if (digits.startsWith("35")) cardBrandEl.textContent = "JCB";
         else cardBrandEl.textContent = "Visa / Mastercard";
       });
@@ -385,7 +504,10 @@ window.SG = window.SG || {};
       const cardExpEl = document.getElementById("sgCardExpiry");
       cardExpEl.addEventListener("input", () => {
         const digits = cardExpEl.value.replace(/\D/g, "").slice(0, 4);
-        cardExpEl.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+        cardExpEl.value =
+          digits.length > 2
+            ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+            : digits;
       });
 
       const cardCvcEl = document.getElementById("sgCardCvc");
@@ -394,104 +516,124 @@ window.SG = window.SG || {};
       });
 
       modal.addEventListener("click", (e) => {
-        if (e.target === modal || e.target.closest("[data-close-modal='sgUpgradeModal']")) {
+        if (
+          e.target === modal ||
+          e.target.closest("[data-close-modal='sgUpgradeModal']")
+        ) {
           pendingReserve = null;
           modal.classList.remove("open");
         }
       });
 
-      document.getElementById("sgConfirmUpgrade").addEventListener("click", async (e) => {
-        const btn = e.target;
-        const errEl = document.getElementById("sgUpgErr");
-        errEl.textContent = "";
+      document
+        .getElementById("sgConfirmUpgrade")
+        .addEventListener("click", async (e) => {
+          const btn = e.target;
+          const errEl = document.getElementById("sgUpgErr");
+          errEl.textContent = "";
 
-        let providerRef = "";
+          let providerRef = "";
 
-        if (chosenMethod === "gcash") {
-          const digits = document.getElementById("sgGcashNumber").value.replace(/\D/g, "");
-          const acctName = document.getElementById("sgGcashName").value.trim();
-          if (!/^09\d{9}$/.test(digits)) {
-            errEl.textContent = "Please enter a valid 11-digit GCash mobile number starting with 09.";
+          if (chosenMethod === "gcash") {
+            const digits = document
+              .getElementById("sgGcashNumber")
+              .value.replace(/\D/g, "");
+            const acctName = document
+              .getElementById("sgGcashName")
+              .value.trim();
+            if (!/^09\d{9}$/.test(digits)) {
+              errEl.textContent =
+                "Please enter a valid 11-digit GCash mobile number starting with 09.";
+              return;
+            }
+            if (!acctName) {
+              errEl.textContent = "Please enter your GCash account name.";
+              return;
+            }
+            providerRef = `GCash •••• ${digits.slice(-4)}`;
+          } else {
+            const holder = document.getElementById("sgCardName").value.trim();
+            const digits = document
+              .getElementById("sgCardNumber")
+              .value.replace(/\D/g, "");
+            const exp = document.getElementById("sgCardExpiry").value.trim();
+            const cvc = document.getElementById("sgCardCvc").value.trim();
+
+            if (!holder) {
+              errEl.textContent = "Please enter the cardholder name.";
+              return;
+            }
+            if (digits.length < 13 || digits.length > 16) {
+              errEl.textContent =
+                "Please enter a valid 13-to-16 digit card number.";
+              return;
+            }
+            const expMatch = /^(\d{2})\/(\d{2})$/.exec(exp);
+            if (!expMatch) {
+              errEl.textContent =
+                "Please enter a valid expiry date in MM/YY format.";
+              return;
+            }
+            const expMonth = Number(expMatch[1]);
+            const expYear = 2000 + Number(expMatch[2]);
+            const now = new Date();
+            if (
+              expMonth < 1 ||
+              expMonth > 12 ||
+              expYear < now.getFullYear() ||
+              (expYear === now.getFullYear() && expMonth < now.getMonth() + 1)
+            ) {
+              errEl.textContent =
+                "Your card expiry date is invalid or expired.";
+              return;
+            }
+            if (cvc.length < 3) {
+              errEl.textContent =
+                "Please enter your 3- or 4-digit CVV/CVC security code.";
+              return;
+            }
+            const brand = document.getElementById("sgCardBrand").textContent;
+            const label = brand === "Visa / Mastercard" ? "Card" : brand;
+            providerRef = `${label} •••• ${digits.slice(-4)}`;
+          }
+
+          btn.disabled = true;
+          btn.textContent = "Activating Premium…";
+
+          const res = await SG.auth.upgradeToPremium(chosenPlan, providerRef);
+          btn.disabled = false;
+          updatePayButtonLabel();
+
+          if (res.error) {
+            errEl.textContent =
+              res.error.message || "Upgrade failed. Please try again.";
             return;
           }
-          if (!acctName) {
-            errEl.textContent = "Please enter your GCash account name.";
-            return;
-          }
-          providerRef = `GCash •••• ${digits.slice(-4)}`;
-        } else {
-          const holder = document.getElementById("sgCardName").value.trim();
-          const digits = document.getElementById("sgCardNumber").value.replace(/\D/g, "");
-          const exp = document.getElementById("sgCardExpiry").value.trim();
-          const cvc = document.getElementById("sgCardCvc").value.trim();
 
-          if (!holder) {
-            errEl.textContent = "Please enter the cardholder name.";
-            return;
-          }
-          if (digits.length < 13 || digits.length > 16) {
-            errEl.textContent = "Please enter a valid 13-to-16 digit card number.";
-            return;
-          }
-          const expMatch = /^(\d{2})\/(\d{2})$/.exec(exp);
-          if (!expMatch) {
-            errEl.textContent = "Please enter a valid expiry date in MM/YY format.";
-            return;
-          }
-          const expMonth = Number(expMatch[1]);
-          const expYear = 2000 + Number(expMatch[2]);
-          const now = new Date();
-          if (
-            expMonth < 1 ||
-            expMonth > 12 ||
-            expYear < now.getFullYear() ||
-            (expYear === now.getFullYear() && expMonth < now.getMonth() + 1)
-          ) {
-            errEl.textContent = "Your card expiry date is invalid or expired.";
-            return;
-          }
-          if (cvc.length < 3) {
-            errEl.textContent = "Please enter your 3- or 4-digit CVV/CVC security code.";
-            return;
-          }
-          const brand = document.getElementById("sgCardBrand").textContent;
-          const label = brand === "Visa / Mastercard" ? "Card" : brand;
-          providerRef = `${label} •••• ${digits.slice(-4)}`;
-        }
+          modal.classList.remove("open");
+          await paintAccountClean();
+          window.dispatchEvent(new Event("sg:geo"));
+          window.dispatchEvent(new Event("sg:premium-updated"));
 
-        btn.disabled = true;
-        btn.textContent = "Activating Premium…";
-
-        const res = await SG.auth.upgradeToPremium(chosenPlan, providerRef);
-        btn.disabled = false;
-        updatePayButtonLabel();
-
-        if (res.error) {
-          errEl.textContent = res.error.message || "Upgrade failed. Please try again.";
-          return;
-        }
-
-        modal.classList.remove("open");
-        await paintAccountClean();
-        window.dispatchEvent(new Event("sg:geo"));
-        window.dispatchEvent(new Event("sg:premium-updated"));
-
-        if (pendingReserve) {
-          const { medId, storeId } = pendingReserve;
-          pendingReserve = null;
-          openReserveModal(medId, storeId);
-        } else if (page() !== "reservations") {
-          // Immediately open the Reservations module as soon as the user upgrades
-          location.href = root() + "pages/free/reservations.html";
-        }
-      });
+          if (pendingReserve) {
+            const { medId, storeId } = pendingReserve;
+            pendingReserve = null;
+            openReserveModal(medId, storeId);
+          } else if (page() !== "reservations") {
+            // Immediately open the Reservations module as soon as the user upgrades
+            location.href = root() + "pages/free/reservations.html";
+          }
+        });
     }
 
-    const defaultName = (SG.auth && SG.auth.profile && SG.auth.profile.full_name) || "";
+    const defaultName =
+      (SG.auth && SG.auth.profile && SG.auth.profile.full_name) || "";
     const gcashNameInput = document.getElementById("sgGcashName");
     const cardNameInput = document.getElementById("sgCardName");
-    if (gcashNameInput && !gcashNameInput.value) gcashNameInput.value = defaultName;
-    if (cardNameInput && !cardNameInput.value) cardNameInput.value = defaultName;
+    if (gcashNameInput && !gcashNameInput.value)
+      gcashNameInput.value = defaultName;
+    if (cardNameInput && !cardNameInput.value)
+      cardNameInput.value = defaultName;
 
     document.getElementById("sgUpgErr").textContent = "";
     updatePayButtonLabel();
@@ -501,11 +643,15 @@ window.SG = window.SG || {};
   // ---------- Premium Medicine Reservation Modal ----------
   function openReserveModal(medId, storeId) {
     const med = (SG.meds || []).find((m) => Number(m.id) === Number(medId));
-    const store = (SG.stores || []).find((s) => Number(s.id) === Number(storeId));
+    const store = (SG.stores || []).find(
+      (s) => Number(s.id) === Number(storeId),
+    );
     const slot = store && store.stock ? store.stock[Number(medId)] : null;
 
     if (!med || !store || !slot || Number(slot.q) <= 0) {
-      alert("Sorry, this medicine is currently out of stock at the selected drugstore.");
+      alert(
+        "Sorry, this medicine is currently out of stock at the selected drugstore.",
+      );
       return;
     }
 
@@ -517,7 +663,10 @@ window.SG = window.SG || {};
       document.body.appendChild(modal);
 
       modal.addEventListener("click", (e) => {
-        if (e.target === modal || e.target.closest("[data-close-modal='sgReserveModal']")) {
+        if (
+          e.target === modal ||
+          e.target.closest("[data-close-modal='sgReserveModal']")
+        ) {
           modal.classList.remove("open");
         }
       });
@@ -598,46 +747,55 @@ window.SG = window.SG || {};
     const qtyInput = document.getElementById("sgResQty");
     const totalEl = document.getElementById("sgResTotal");
     qtyInput.addEventListener("input", () => {
-      const val = Math.min(maxQty, Math.max(1, Math.floor(Number(qtyInput.value) || 1)));
+      const val = Math.min(
+        maxQty,
+        Math.max(1, Math.floor(Number(qtyInput.value) || 1)),
+      );
       totalEl.textContent = `₱${(unitPrice * val).toFixed(2)}`;
     });
 
-    document.getElementById("sgReserveForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("sgResErr");
-      const btn = document.getElementById("sgResSubmit");
-      errEl.textContent = "";
+    document
+      .getElementById("sgReserveForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("sgResErr");
+        const btn = document.getElementById("sgResSubmit");
+        errEl.textContent = "";
 
-      const qty = Math.floor(Number(qtyInput.value) || 0);
-      if (qty < 1 || qty > maxQty) {
-        errEl.textContent = `Please enter a quantity between 1 and ${maxQty}.`;
-        return;
-      }
+        const qty = Math.floor(Number(qtyInput.value) || 0);
+        if (qty < 1 || qty > maxQty) {
+          errEl.textContent = `Please enter a quantity between 1 and ${maxQty}.`;
+          return;
+        }
 
-      btn.disabled = true;
-      btn.textContent = "Reserving…";
+        btn.disabled = true;
+        btn.textContent = "Reserving…";
 
-      const res = await SG.auth.createReservation({
-        drugstoreId: store.id,
-        medicineId: med.id,
-        quantity: qty,
-        notes: document.getElementById("sgResNotes").value
-      });
+        const res = await SG.auth.createReservation({
+          drugstoreId: store.id,
+          medicineId: med.id,
+          quantity: qty,
+          notes: document.getElementById("sgResNotes").value,
+        });
 
-      if (res.error) {
-        errEl.textContent = res.error.message || "Could not complete reservation.";
-        btn.disabled = false;
-        btn.textContent = "Confirm Reservation";
-        return;
-      }
+        if (res.error) {
+          errEl.textContent =
+            res.error.message || "Could not complete reservation.";
+          btn.disabled = false;
+          btn.textContent = "Confirm Reservation";
+          return;
+        }
 
-      await paintAccountClean();
-      window.dispatchEvent(new Event("sg:geo"));
+        await paintAccountClean();
+        window.dispatchEvent(new Event("sg:geo"));
 
-      const r = res.reservation;
-      const expTime = new Date(r.expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const r = res.reservation;
+        const expTime = new Date(r.expires_at).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
 
-      modal.innerHTML = `
+        modal.innerHTML = `
         <div class="card p-6 md:p-7 w-full max-w-md bg-white space-y-5 text-center">
           <div class="w-12 h-12 rounded-2xl mx-auto grid place-items-center text-xl font-black" style="background:#e6f7f2;color:var(--brand)">
             ✓
@@ -663,7 +821,7 @@ window.SG = window.SG || {};
             <button type="button" data-close-modal="sgReserveModal" class="btn text-sm px-5">Done</button>
           </div>
         </div>`;
-    });
+      });
 
     modal.classList.add("open");
   }
@@ -679,7 +837,9 @@ window.SG = window.SG || {};
       if (!user) {
         const next = SG.auth.currentPath ? SG.auth.currentPath() : "";
         location.replace(
-          root() + "pages/auth/signup.html" + (next ? "?next=" + encodeURIComponent(next) : "")
+          root() +
+            "pages/auth/signup.html" +
+            (next ? "?next=" + encodeURIComponent(next) : ""),
         );
         return;
       }
@@ -711,7 +871,7 @@ window.SG = window.SG || {};
     const activeResCount = (SG.auth.reservations || []).filter(
       (item) =>
         ["ready", "reserved"].includes(item.status) &&
-        (!item.expires_at || new Date(item.expires_at) > new Date())
+        (!item.expires_at || new Date(item.expires_at) > new Date()),
     ).length;
 
     const renewDate =
@@ -719,10 +879,11 @@ window.SG = window.SG || {};
         ? new Date(sub.current_period_end).toLocaleDateString(undefined, {
             month: "short",
             day: "numeric",
-            year: "numeric"
+            year: "numeric",
           })
         : "";
-    const payMethodLabel = isPrem && sub && sub.provider_ref ? sub.provider_ref : "";
+    const payMethodLabel =
+      isPrem && sub && sub.provider_ref ? sub.provider_ref : "";
 
     const dashboardShortcut =
       role === "pharmacy"
@@ -733,10 +894,10 @@ window.SG = window.SG || {};
              <span>Reservations</span><span></span>
            </a>`
         : role === "owner"
-        ? `<a href="${r}pages/owner/dashboard.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">
+          ? `<a href="${r}pages/owner/dashboard.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">
              <span>Admin console</span><span></span>
            </a>`
-        : "";
+          : "";
 
     const planSection =
       role === "customer"
@@ -744,7 +905,7 @@ window.SG = window.SG || {};
           ? `<div class="px-3 py-2.5 rounded-xl text-xs space-y-0.5" style="background:#e6f7f2;color:var(--brand)">
                <div class="font-extrabold flex items-center justify-between">
                  <span>★ Premium member</span>
-                 <span class="uppercase text-[10px]">Active</span>
+                 <button id="acctCancelPremiumBtn" type="button" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full border hover:opacity-80 transition" style="color:var(--danger);border-color:var(--danger);background:#fff">Cancel</button>
                </div>
                ${renewDate ? `<div class="text-[11px] opacity-85">Renews ${SG.esc(renewDate)}</div>` : ""}
                ${payMethodLabel ? `<div class="text-[11px] font-semibold opacity-90">Paid via ${SG.esc(payMethodLabel)}</div>` : ""}
@@ -822,6 +983,16 @@ window.SG = window.SG || {};
       });
     }
 
+    const cancelPremBtn = document.getElementById("acctCancelPremiumBtn");
+    if (cancelPremBtn) {
+      cancelPremBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+        openCancelPremiumModal();
+      });
+    }
+
     document.getElementById("signout").onclick = () => SG.auth.signOut();
   }
 
@@ -838,6 +1009,6 @@ window.SG = window.SG || {};
       renderHeader(false, null, false);
       renderFooter();
       paintAccountClean();
-    }
+    },
   };
 })();
