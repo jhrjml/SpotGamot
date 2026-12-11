@@ -142,7 +142,12 @@ window.SG = window.SG || {};
         <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div class="flex items-center gap-5 overflow-x-auto">
             <a href="${r}${brandDest}" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
-              <span class="w-8 h-8 rounded-xl grid place-items-center text-white font-black text-base" style="background:var(--brand)">+</span>
+              <img
+                src="${r}assets/spotgamot-logo.jpg"
+                alt="SpotGamot logo"
+                class="w-9 h-9 rounded-xl object-contain bg-white border p-0.5 shrink-0"
+                style="border-color:var(--line)"
+              />
               <span>Spot<span class="br">Gamot</span></span>
             </a>
             <nav class="flex items-center gap-1" aria-label="Main navigation">
@@ -681,7 +686,7 @@ window.SG = window.SG || {};
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full" style="background:#e6f7f2;color:var(--brand)">
-              ★ Premium Pick-Up Hold
+              ★ Premium Pick-Up Hold and Track Medicine
             </span>
             <h3 class="text-xl font-extrabold tracking-tight mt-2">Reserve Medicine</h3>
             <p class="mut text-xs mt-1">Held at the pharmacy counter for 60 minutes. Automatically cancelled if not picked up within 60 minutes.</p>
@@ -889,7 +894,7 @@ window.SG = window.SG || {};
     const dashboardShortcut =
       role === "pharmacy"
         ? `<a href="${r}pages/pharmacy/dashboard.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">
-             <span>🏥 Pharmacy dashboard</span><span></span>
+             <span>Pharmacy dashboard</span><span></span>
            </a>
            <a href="${r}pages/pharmacy/reservations.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">
              <span>Reservations</span><span></span>
@@ -905,7 +910,7 @@ window.SG = window.SG || {};
         ? isPrem
           ? `<div class="px-3 py-2.5 rounded-xl text-xs space-y-0.5" style="background:#e6f7f2;color:var(--brand)">
                <div class="font-extrabold flex items-center justify-between">
-                 <span>★ Premium member</span>
+                 <span>Premium member</span>
                  <button id="acctCancelPremiumBtn" type="button" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full border hover:opacity-80 transition" style="color:var(--danger);border-color:var(--danger);background:#fff">Cancel</button>
                </div>
                ${renewDate ? `<div class="text-[11px] opacity-85">Renews ${SG.esc(renewDate)}</div>` : ""}
@@ -1011,8 +1016,7 @@ window.SG = window.SG || {};
       if (!document.querySelector("link[rel*='icon']")) {
         const icon = document.createElement("link");
         icon.rel = "icon";
-        icon.href =
-          "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d8a6a'/><text x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' fill='white'>+</text></svg>";
+        icon.href = root() + "assets/spotgamot-logo.jpg";
         document.head.appendChild(icon);
       }
       renderHeader(false, null, false);

@@ -17,6 +17,36 @@
         font-family: "Fraunces", Georgia, serif;
         letter-spacing: -0.025em;
       }
+      .hero-stage {
+        background:
+          radial-gradient(circle at 26% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(230, 247, 242, 0.78) 46%, rgba(196, 232, 222, 0.88) 100%);
+      }
+      .glass-tile {
+        background: rgba(255, 255, 255, 0.58);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.08);
+      }
+      .glass-tile-solid {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid #ffffff;
+        box-shadow: 0 20px 40px -15px rgba(13, 138, 106, 0.16);
+      }
+      @keyframes floatMascot {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+      .mascot-hero {
+        animation: floatMascot 5s ease-in-out infinite;
+      }
     </style>
   </head>
   <body
@@ -42,226 +72,165 @@
     <div id="app-header"></div>
 
     <main>
-      <!-- Hero Section -->
-      <section class="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
+      <!-- Split Hero Section: Owl Logo Left, Editorial CTA + 3 Equal Cards Right -->
+      <section class="px-3 sm:px-6 pt-5 pb-14">
         <div
-          class="max-w-[1600px] mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center"
+          class="hero-stage max-w-[1520px] mx-auto rounded-[2rem] border relative overflow-hidden px-5 sm:px-10 lg:px-14 py-10 lg:py-14"
+          style="border-color: rgba(13, 138, 106, 0.16)"
         >
-          <!-- Left Editorial Column -->
-          <div class="lg:col-span-6 relative z-10">
-            <span
-              class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold border"
-              style="border-color: var(--text); color: var(--text)"
-            >
-              Patient &amp; Pharmacy Network
-            </span>
-
-            <h1
-              class="editorial-title text-4xl sm:text-5xl md:text-[3.4rem] font-bold leading-[1.08] mt-5"
-              style="color: var(--text)"
-            >
-              Everything you need to find medicine near you
-            </h1>
-
-            <p class="mut text-base md:text-lg leading-relaxed mt-5 max-w-lg">
-              Check real-time shelf stock, compare branded and generic prices,
-              and pin your exact location on the map—free once you create an
-              account.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-4 mt-7">
-              <a
-                id="heroPrimaryCta"
-                href="pages/auth/signup.html"
-                class="btn text-sm md:text-base py-3 px-6 shadow-sm"
-              >
-                Create a free account
-              </a>
-              <a
-                id="heroSecondaryCta"
-                href="pages/auth/login.html"
-                class="text-sm font-bold br hover:underline"
-              >
-                Already registered? Log in
-              </a>
-            </div>
-
-            <!-- Decorative Organic Curve & Accent Dot -->
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Entire Left Side: SpotGamot Owl Mascot -->
             <div
-              class="mt-6 -ml-4 pointer-events-none select-none"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 420 135"
-                class="w-full max-w-md h-auto overflow-visible"
-              >
-                <circle cx="132" cy="24" r="10" fill="#0d9472" opacity="0.85" />
-                <path
-                  d="M 12 28 C 28 118, 128 135, 195 92 C 245 60, 298 115, 392 42"
-                  fill="none"
-                  stroke="#f4b89a"
-                  stroke-width="3.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Right Staggered Preview Cards -->
-          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-6 items-start">
-            <!-- Card 1 (Lower Foreground Card) -->
-            <a
-              href="pages/auth/signup.html"
-              class="card card-hover overflow-hidden block sm:mt-12 bg-white"
+              class="lg:col-span-5 relative flex items-center justify-center py-2 lg:py-4"
             >
               <div
-                class="p-5 pb-4"
+                class="w-72 h-72 sm:w-96 sm:h-96 rounded-full absolute pointer-events-none"
                 style="
-                  background: linear-gradient(135deg, #e6f7f2 0%, #f3fbf8 100%);
+                  background: radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, 0.95) 0%,
+                    rgba(13, 138, 106, 0.1) 58%,
+                    rgba(255, 255, 255, 0) 76%
+                  );
                 "
-              >
-                <!-- Mini UI Illustration -->
-                <div
-                  class="bg-white rounded-xl p-3.5 shadow-sm border space-y-2.5"
-                  style="border-color: var(--line)"
+                aria-hidden="true"
+              ></div>
+              <img
+                src="assets/spotgamot-logo.jpg"
+                alt="SpotGamot Owl Mascot inspecting local pharmacy map pins"
+                class="relative z-10 w-72 sm:w-96 lg:w-full max-w-[460px] h-auto object-contain mix-blend-multiply mascot-hero select-none"
+              />
+            </div>
+
+            <!-- Entire Right Side: Headline & CTAs Right Above the 3 Equal Boxes -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-7">
+              <!-- Top Right: Headline, Subtext & Action Buttons -->
+              <div class="space-y-4">
+                <h1
+                  class="editorial-title text-3xl sm:text-4xl xl:text-[3.1rem] font-bold leading-[1.08]"
+                  style="color: var(--text)"
                 >
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold">Cetirizine 10mg</span>
-                    <span
-                      class="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                      style="background: #e6f7f2; color: var(--brand)"
-                      >● Live</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-xs pt-2 border-t"
-                    style="border-color: var(--line)"
+                  Everything you need to <span class="br">find medicine</span> near you
+                </h1>
+
+                <p class="mut text-sm sm:text-base leading-relaxed max-w-2xl">
+                  Check real-time shelf stock, compare branded and generic
+                  prices, and reserve pick-ups at verified pharmacies near you.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    id="heroPrimaryCta"
+                    href="pages/auth/signup.html"
+                    class="inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm hover:opacity-95 transition"
+                    style="background: var(--brand)"
                   >
-                    <span class="font-semibold">Partner Pharmacy</span>
-                    <span class="font-extrabold br">₱6 · In stock</span>
-                  </div>
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="mut">0.8 km away</span>
-                    <span class="mut">Open 24 hrs</span>
+                    <span>Create a free account</span>
+                    <span
+                      class="w-7 h-7 rounded-full bg-white text-xs font-black grid place-items-center br"
+                    >
+                      ›
+                    </span>
+                  </a>
+                  <a
+                    id="heroSecondaryCta"
+                    href="pages/auth/login.html"
+                    class="px-5 py-2.5 rounded-full bg-white text-xs sm:text-sm font-bold border shadow-sm hover:bg-slate-50 transition"
+                    style="border-color: var(--line); color: var(--text)"
+                  >
+                    Log in
+                  </a>
+
+                  <!-- Live Network Status Pill -->
+                  <div
+                    class="xl:ml-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur border text-xs font-semibold"
+                    style="border-color: rgba(13, 138, 106, 0.2)"
+                  >
+                    <span class="flex -space-x-1.5">
+                      <span
+                        class="w-5 h-5 rounded-full grid place-items-center text-[10px] font-black text-white"
+                        style="background: var(--brand)"
+                        >+</span
+                      >
+                      <span
+                        class="w-5 h-5 rounded-full grid place-items-center text-[10px] font-black text-white bg-teal-600"
+                        >Rx</span
+                      >
+                      <span
+                        class="w-5 h-5 rounded-full grid place-items-center text-[10px] font-black text-white bg-emerald-500"
+                        >✓</span
+                      >
+                    </span>
+                    <span class="mut">Live Pharmacy Network</span>
+                    <span class="font-extrabold br">24/7 Sync</span>
                   </div>
                 </div>
               </div>
 
-              <div class="p-5">
-                <span
-                  class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full"
-                  style="background: #e6f7f2; color: var(--brand)"
+              <!-- Bottom Right: 3 Equal-Size Feature Boxes -->
+              <div class="grid sm:grid-cols-3 gap-4 items-stretch">
+                <!-- Card 1: Frosted Glass -->
+                <a
+                  href="pages/auth/signup.html"
+                  class="glass-tile rounded-3xl p-5 sm:p-6 h-full flex flex-col justify-between hover:-translate-y-1 transition duration-200"
                 >
-                  Live inventory
-                </span>
-                <h2 class="font-extrabold text-base mt-3">
-                  Real-Time Shelf Stock
-                </h2>
-                <p class="mut text-xs leading-relaxed mt-1.5">
-                  See exact medicine counts and updated prices from local
-                  drugstores before leaving home.
-                </p>
-                <span class="inline-block text-xs font-bold br mt-4"
-                  >Sign up to search</span
-                >
-              </div>
-            </a>
+                  <div>
+                    
+                    <h2 class="font-extrabold text-base sm:text-lg mt-4 leading-snug">
+                      Real-Time Shelf Stock
+                    </h2>
+                  </div>
+                  <p class="mut text-xs leading-relaxed mt-2">
+                    See exact counts &amp; prices from local drugstores before leaving home.
+                  </p>
+                </a>
 
-            <!-- Card 2 (Higher Offset Card) -->
-            <a
-              href="pages/auth/signup.html"
-              class="card card-hover overflow-hidden block bg-white"
-            >
-              <div
-                class="h-44 relative overflow-hidden flex items-center justify-center p-5"
-                style="
-                  background: linear-gradient(135deg, #0d9472 0%, #0f766e 100%);
-                "
-              >
-                <!-- Clean Map Pin Graphic -->
-                <svg viewBox="0 0 220 130" class="w-full h-full">
-                  <rect
-                    x="10"
-                    y="12"
-                    width="200"
-                    height="106"
-                    rx="14"
-                    fill="rgba(255,255,255,0.12)"
-                  />
-                  <path
-                    d="M25 90 Q 85 35, 195 55"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.35)"
-                    stroke-width="3"
-                    stroke-dasharray="6 6"
-                  />
-                  <circle
-                    cx="72"
-                    cy="68"
-                    r="9"
-                    fill="#60a5fa"
-                    stroke="#ffffff"
-                    stroke-width="3"
-                  />
-                  <circle
-                    cx="154"
-                    cy="52"
-                    r="10"
-                    fill="#34d399"
-                    stroke="#ffffff"
-                    stroke-width="3"
-                  />
-                  <rect
-                    x="52"
-                    y="84"
-                    width="116"
-                    height="22"
-                    rx="11"
-                    fill="#ffffff"
-                  />
-                  <text
-                    x="110"
-                    y="98"
-                    text-anchor="middle"
-                    font-size="9.5"
-                    font-weight="700"
-                    fill="#0f172a"
-                  >
-                    Pin your location · 0.8 km
-                  </text>
-                </svg>
-              </div>
+                <!-- Card 2: Elevated Centerpiece White Card -->
+                <a
+                  href="pages/auth/signup.html"
+                  class="glass-tile-solid rounded-3xl p-5 sm:p-6 h-full flex flex-col justify-between hover:-translate-y-1 transition duration-200"
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                    </div>
+                    <h2 class="font-extrabold text-base sm:text-lg mt-4 leading-snug">
+                      Interactive Pharmacy Map
+                    </h2>
+                  </div>
+                  <p class="mut text-xs leading-relaxed mt-2">
+                    Use GPS or drop a pin on the map to measure distances to open drugstores nearby.
+                  </p>
+                </a>
 
-              <div class="p-5">
-                <span
-                  class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full"
-                  style="background: #e6f7f2; color: var(--brand)"
+                <!-- Card 3: Frosted Glass Stat Card -->
+                <a
+                  href="pages/auth/signup.html"
+                  class="glass-tile rounded-3xl p-5 sm:p-6 h-full flex flex-col justify-between hover:-translate-y-1 transition duration-200"
                 >
-                  Interactive map
-                </span>
-                <h2 class="font-extrabold text-base mt-3">
-                  Pin Your Exact Location
-                </h2>
-                <p class="mut text-xs leading-relaxed mt-1.5">
-                  Use GPS or drop a pin on the map to measure accurate distances
-                  to open pharmacies nearby.
-                </p>
-                <span class="inline-block text-xs font-bold br mt-4"
-                  >Create free account</span
-                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                    </div>
+                    <h2 class="font-extrabold text-base sm:text-lg mt-4 leading-snug">
+                      Premium Pick-Up Hold and Track Medicine
+                    </h2>
+                  </div>
+                  <p class="mut text-xs leading-relaxed mt-2">
+                    Lock in available stock at the pharmacy counter for 60 minutes while you travel. Take medication reminders with SpotGamot.
+                  </p>
+                </a>
               </div>
-            </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Bottom Interactive Category Strip (Inspired by Reference Filter Bar) -->
+      <!-- Bottom Interactive Category Strip -->
       <section
         id="how-it-works"
         class="border-t pt-8 pb-16 bg-slate-50/70"
         style="border-color: var(--line)"
       >
-        <div class="max-w-[1600px] mx-auto px-4">
+        <div class="max-w-[1520px] mx-auto px-4">
           <div
             id="featureTabs"
             class="flex flex-wrap items-center justify-center gap-2 md:gap-6 border-b pb-4"
@@ -277,7 +246,7 @@
             <button
               type="button"
               class="tab-btn text-sm font-semibold mut px-3 py-1.5 rounded-lg"
-              data-tab="patients"
+              data-tab="customers"
             >
               For customers
             </button>
@@ -308,6 +277,31 @@
     <script src="js/config.js"></script>
     <script src="js/shared/data.js"></script>
     <script src="js/shared/utils.js"></script>
+    <script>
+      // Skip unnecessary public catalog queries on the landing page without modifying api.js
+      (function () {
+        if (!window.supabase || typeof window.supabase.createClient !== "function") return;
+        const origCreateClient = window.supabase.createClient.bind(window.supabase);
+        window.supabase.createClient = function (...args) {
+          const client = origCreateClient(...args);
+          const origFrom = client.from.bind(client);
+          client.from = function (table) {
+            if (["medicines", "drugstores_v", "stock"].includes(table)) {
+              const empty = Promise.resolve({ data: [], error: null });
+              const noopBuilder = {
+                select: () => noopBuilder,
+                eq: () => noopBuilder,
+                order: () => noopBuilder,
+                then: (onFulfilled, onRejected) => empty.then(onFulfilled, onRejected),
+              };
+              return noopBuilder;
+            }
+            return origFrom(table);
+          };
+          return client;
+        };
+      })();
+    </script>
     <script src="js/shared/api.js"></script>
     <script src="js/shared/layout.js"></script>
     <script>
@@ -316,8 +310,8 @@
       (function () {
         const FEATURES = [
           {
-            cat: "patients",
-            tag: "Free patient account",
+            cat: "customers",
+            tag: "Free customer account",
             title: "Search Branded & Generic Medicines",
             desc: "Compare prices and check whether an item requires a prescription across verified local pharmacies.",
             cta: "Sign up to search medicines",
@@ -395,7 +389,7 @@
             const secondary = document.getElementById("heroSecondaryCta");
             if (primary) {
               primary.href = dest;
-              primary.textContent = "Open your dashboard";
+              primary.innerHTML = `<span>Open your dashboard</span><span class="w-7 h-7 rounded-full bg-white text-xs font-black grid place-items-center br">›</span>`;
             }
             if (secondary) secondary.style.display = "none";
           });
