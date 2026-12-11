@@ -113,6 +113,151 @@
     </div>
   </div>
 
+  <!-- Terms of Service & Privacy Policy Reader Modal -->
+  <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="card p-6 md:p-8 w-full max-w-2xl max-h-[88vh] rounded-[2rem] bg-white flex flex-col shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--line)">
+        <div>
+          <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full" style="background:#e6f7f2;color:var(--brand)">
+            User Consent &amp; Agreements
+          </span>
+          <h2 id="legalModalTitle" class="text-xl md:text-2xl font-extrabold tracking-tight mt-2">
+            SpotGamot Terms &amp; Privacy Policy
+          </h2>
+         </div>
+        <button
+          id="closeLegalModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-xl border grid place-items-center text-sm font-bold mut hover:opacity-80 transition shrink-0"
+          style="border-color:var(--line);background:var(--bg)"
+          aria-label="Close Terms and Privacy Policy"
+          title="Close">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl mt-4 border" style="background: var(--bg); border-color: var(--line)">
+        <button
+          type="button"
+          data-legal-tab="terms"
+          class="py-2 px-3 rounded-xl text-xs font-extrabold transition"
+          style="background: #ffffff; color: var(--brand); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06)">
+          Terms of Service
+        </button>
+        <button
+          type="button"
+          data-legal-tab="privacy"
+          class="py-2 px-3 rounded-xl text-xs font-bold mut transition">
+          Privacy Policy
+        </button>
+      </div>
+
+      <!-- Scrollable Legal Content -->
+      <div id="legalScrollBody" class="mt-4 pr-1 overflow-y-auto space-y-4 text-xs sm:text-sm leading-relaxed" style="color: var(--text)">
+        <!-- Terms of Service Panel -->
+        <div id="legalTermsPanel" class="space-y-3.5">
+          <div class="p-3.5 rounded-2xl border text-xs" style="background: #f3fbf8; border-color: rgba(13, 138, 106, 0.2)">
+            <b>Summary:</b> SpotGamot connects customers with verified local pharmacies for real-time medicine availability, price comparison, and optional 60-minute pick-up reservations.
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">1. Platform Purpose &amp; Medical Disclaimer</h3>
+            <p class="mut text-xs mt-1">
+              SpotGamot is an informational directory and reservation platform—not a licensed pharmacy, medical provider, or telemedicine service. Stock counts and prices are updated by partner drugstores and should not replace professional medical advice from a physician or licensed pharmacist.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">2. Prescription (Rx) Medications</h3>
+            <p class="mut text-xs mt-1">
+              Medicines marked as <b>Rx required</b> cannot be dispensed without presenting a valid, original doctor’s prescription in person at the pharmacy counter upon pick-up, in accordance with Philippine FDA regulations.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">3. Account Responsibilities</h3>
+            <p class="mut text-xs mt-1">
+              You agree to provide accurate registration details and keep your login credentials confidential. Customer accounts are for personal medicine lookup and reservations; Drugstore Owner accounts must belong to authorized representatives of a valid, licensed pharmacy branch.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">4. Premium Reservations &amp; 60-Minute Shelf Holds</h3>
+            <p class="mut text-xs mt-1">
+              Premium members may place pick-up holds on available items. Reserved items are held at the pharmacy counter for up to <b>60 minutes</b> and are automatically released back to public inventory if unclaimed when the hold timer expires. Payment for reserved medicines is settled directly at the drugstore counter.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">5. Partner Pharmacy Obligations</h3>
+            <p class="mut text-xs mt-1">
+              Registered drugstore partners agree to maintain accurate shelf counts, store operating hours, branch coordinates, and unit prices, and to honor valid active reservations submitted through SpotGamot.
+            </p>
+          </div>
+        </div>
+
+        <!-- Privacy Policy Panel -->
+        <div id="legalPrivacyPanel" class="hidden space-y-3.5">
+          <div class="p-3.5 rounded-2xl border text-xs" style="background: #f3fbf8; border-color: rgba(13, 138, 106, 0.2)">
+            <b>Data Privacy Commitment:</b> SpotGamot collects only the personal data needed to operate your account, calculate pharmacy distances, and process pick-up reservations in compliance with the <b>Philippine Data Privacy Act of 2012 (R.A. 10173)</b>.
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">1. Information We Collect</h3>
+            <p class="mut text-xs mt-1">
+              We collect your <b>full name</b>, <b>email address</b>, <b>account role</b> (Customer or Drugstore Owner), reservation history, and—for Drugstore Partners—pharmacy license and branch details. For Premium subscriptions, only masked payment references (e.g., last 4 digits) are stored.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">2. Location &amp; Map Pin Data</h3>
+            <p class="mut text-xs mt-1">
+              When you enable GPS or drop a manual pin on the SpotGamot Map, your coordinates are used solely to calculate distances to nearby drugstores. You may clear or update your pinned location at any time.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">3. How We Use &amp; Share Your Data</h3>
+            <p class="mut text-xs mt-1">
+              When you place a medicine reservation, your name, reservation code, medicine quantity, and optional pick-up note are shared strictly with the fulfilling pharmacy branch so staff can prepare your order. SpotGamot never sells your personal information or medication searches to advertisers.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">4. Security &amp; Retention</h3>
+            <p class="mut text-xs mt-1">
+              Account credentials are encrypted and authenticated via Supabase Auth with row-level access controls ensuring users can only view their own profile, subscription, and reservation records.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-sm">5. Your Privacy Rights</h3>
+            <p class="mut text-xs mt-1">
+              You have the right to access, update, or request deletion of your personal profile data, withdraw consent, or cancel your Premium membership at any time from your SpotGamot account menu.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-5 pt-4 border-t flex flex-wrap items-center justify-end gap-2.5" style="border-color: var(--line)">
+        <button
+          id="legalCloseBtn"
+          type="button"
+          class="btn2 text-xs sm:text-sm py-2 px-4">
+          Close
+        </button>
+        <button
+          id="legalAcceptBtn"
+          type="button"
+          class="auth-pill-btn text-white text-xs sm:text-sm font-bold py-2.5 px-5 rounded-full transition cursor-pointer">
+          I Read &amp; Agree
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Step 2: Full-Page Split Layout (Boxed Credentials Left, Large Owl Logo Right) -->
   <main class="flex-1 w-full bg-white flex items-center">
     <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-10 lg:py-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -272,10 +417,26 @@
                 <input id="showPw" type="checkbox"> Show passwords
               </label>
 
-              <label class="flex items-start gap-2 text-xs mut cursor-pointer select-none leading-relaxed">
-                <input id="terms" type="checkbox" class="mt-0.5">
-                <span>I agree to the SpotGamot Terms of Service and Privacy Policy.</span>
-              </label>
+              <!-- Consent Checkbox + Clickable Terms & Privacy Policy Readers -->
+              <div class="flex items-start gap-2 text-xs mut leading-relaxed">
+                <input id="terms" type="checkbox" class="mt-0.5 cursor-pointer">
+                <span>
+                  <label for="terms" class="cursor-pointer select-none">I agree to the SpotGamot </label>
+                  <button
+                    type="button"
+                    data-open-legal="terms"
+                    class="font-bold br underline hover:opacity-80 transition cursor-pointer">
+                    Terms of Service
+                  </button>
+                  <label for="terms" class="cursor-pointer select-none"> and </label>
+                  <button
+                    type="button"
+                    data-open-legal="privacy"
+                    class="font-bold br underline hover:opacity-80 transition cursor-pointer">
+                    Privacy Policy
+                  </button><label for="terms" class="cursor-pointer select-none">.</label>
+                </span>
+              </div>
 
               <p id="err" class="alert-err" role="alert"></p>
               <p id="ok" class="text-xs font-semibold hidden p-3 rounded-2xl" style="background:#e6f7f2;color:var(--brand)" role="status"></p>
@@ -432,6 +593,68 @@
       });
 
       document.getElementById("changeRoleBtn").addEventListener("click", openRoleModal);
+
+      // ---------- Terms & Privacy Policy Modal ----------
+      const legalModal = document.getElementById("legalModal");
+      const legalScrollBody = document.getElementById("legalScrollBody");
+      const termsPanel = document.getElementById("legalTermsPanel");
+      const privacyPanel = document.getElementById("legalPrivacyPanel");
+      const legalTabs = document.querySelectorAll("[data-legal-tab]");
+
+      function switchLegalTab(tab) {
+        const isTerms = tab !== "privacy";
+        termsPanel.classList.toggle("hidden", !isTerms);
+        privacyPanel.classList.toggle("hidden", isTerms);
+        legalScrollBody.scrollTop = 0;
+
+        legalTabs.forEach((btn) => {
+          const active = btn.dataset.legalTab === (isTerms ? "terms" : "privacy");
+          btn.style.background = active ? "#ffffff" : "transparent";
+          btn.style.color = active ? "var(--brand)" : "var(--muted)";
+          btn.style.boxShadow = active ? "0 2px 8px rgba(15, 23, 42, 0.06)" : "none";
+          btn.classList.toggle("font-extrabold", active);
+          btn.classList.toggle("font-bold", !active);
+        });
+      }
+
+      function openLegalModal(tab = "terms") {
+        switchLegalTab(tab);
+        legalModal.classList.add("open");
+      }
+
+      function closeLegalModal() {
+        legalModal.classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openLegalModal(btn.dataset.openLegal);
+        });
+      });
+
+      legalTabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchLegalTab(btn.dataset.legalTab));
+      });
+
+      document.getElementById("closeLegalModalBtn").addEventListener("click", closeLegalModal);
+      document.getElementById("legalCloseBtn").addEventListener("click", closeLegalModal);
+      document.getElementById("legalAcceptBtn").addEventListener("click", () => {
+        termsEl.checked = true;
+        errEl.textContent = "";
+        closeLegalModal();
+      });
+
+      legalModal.addEventListener("click", (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && legalModal.classList.contains("open")) {
+          closeLegalModal();
+        }
+      });
 
       function syncPasswordVisibility(visible) {
         const type = visible ? "text" : "password";
