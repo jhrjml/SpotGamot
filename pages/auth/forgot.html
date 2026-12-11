@@ -6,12 +6,91 @@
   <title>Reset password – SpotGamot</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 55px -16px rgba(15, 23, 42, 0.1), 0 8px 24px -10px rgba(13, 138, 106, 0.08);
+    }
+    .auth-inp {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 0.8rem 1rem 0.8rem 2.75rem;
+      font-size: 0.875rem;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .auth-inp:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(13, 138, 106, 0.14);
+    }
+    .auth-pill-btn {
+      background: linear-gradient(135deg, #109c78 0%, var(--brand) 100%);
+      box-shadow: 0 12px 24px -8px rgba(13, 138, 106, 0.45);
+    }
+    .auth-pill-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .owl-blend {
+      filter: brightness(1.03) contrast(1.03);
+    }
+    @keyframes floatOwl {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .owl-showcase {
+      animation: floatOwl 5s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body data-root="../../" data-page="forgot" data-area="public" data-geo="off">
+<body data-root="../../" data-page="forgot" data-area="public" data-geo="off" class="bg-white min-h-screen flex flex-col">
   <div id="app-header"></div>
 
-  <main class="max-w-md w-full mx-auto px-4 py-12 md:py-16">
-    <div class="card p-7 md:p-8" id="box"></div>
+  <main class="flex-1 w-full bg-white flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-10 lg:py-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Side: Boxed Reset Card Only -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-start">
+        <div class="auth-card w-full max-w-[450px] rounded-[2rem] p-7 sm:p-9">
+          <!-- Top Center Mini Brand Logo -->
+          <div class="flex justify-center mb-4">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white border shadow-sm grid place-items-center p-1.5"
+              style="border-color: var(--line)"
+            >
+              <img
+                src="../../assets/spotgamot-logo.jpg"
+                alt="SpotGamot"
+                class="w-full h-full object-contain owl-blend"
+              />
+            </div>
+          </div>
+
+          <div id="box"></div>
+        </div>
+      </div>
+
+      <!-- Right Side: Enlarged SpotGamot Owl Logo Blended Seamlessly on White -->
+      <div class="lg:col-span-7 flex flex-col items-center justify-center">
+        <img
+          src="../../assets/spotgamot-logo.jpg"
+          alt="SpotGamot Owl Mascot inspecting local pharmacy map pins"
+          class="w-80 sm:w-[27rem] lg:w-[34rem] xl:w-[38rem] h-auto object-contain owl-blend owl-showcase select-none"
+        />
+
+        <div
+          class="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-50 border text-xs font-bold"
+          style="border-color: var(--line); color: var(--text)"
+        >
+          <span class="w-2 h-2 rounded-full" style="background: var(--brand)"></span>
+          <span>Account Recovery · Secure Password Reset</span>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div id="app-footer"></div>
@@ -20,6 +99,33 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/shared/data.js"></script>
   <script src="../../js/shared/utils.js"></script>
+  <script>
+    // Skip unnecessary public catalog queries on auth pages without modifying api.js
+    (function () {
+      if (!window.supabase || typeof window.supabase.createClient !== "function") return;
+      const origCreateClient = window.supabase.createClient.bind(window.supabase);
+      window.supabase.createClient = function (...args) {
+        const client = origCreateClient(...args);
+        const origFrom = client.from.bind(client);
+        client.from = function (table) {
+          if (["medicines", "drugstores_v", "stock"].includes(table)) {
+            const empty = Promise.resolve({ data: [], error: null });
+            const noopBuilder = {
+              select: () => noopBuilder,
+              eq: () => noopBuilder,
+              order: () => noopBuilder,
+              limit: () => noopBuilder,
+              maybeSingle: () => Promise.resolve({ data: null, error: null }),
+              then: (onFulfilled, onRejected) => empty.then(onFulfilled, onRejected),
+            };
+            return noopBuilder;
+          }
+          return origFrom(table);
+        };
+        return client;
+      };
+    })();
+  </script>
   <script src="../../js/shared/api.js"></script>
   <script src="../../js/shared/layout.js"></script>
   <script src="../../js/auth/reset.js"></script>

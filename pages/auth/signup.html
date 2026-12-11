@@ -6,16 +6,57 @@
   <title>Create your account – SpotGamot</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 55px -16px rgba(15, 23, 42, 0.1), 0 8px 24px -10px rgba(13, 138, 106, 0.08);
+    }
+    .auth-inp {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      font-size: 0.875rem;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .auth-inp:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(13, 138, 106, 0.14);
+    }
+    .auth-pill-btn {
+      background: linear-gradient(135deg, #109c78 0%, var(--brand) 100%);
+      box-shadow: 0 12px 24px -8px rgba(13, 138, 106, 0.45);
+    }
+    .auth-pill-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .owl-blend {
+      filter: brightness(1.03) contrast(1.03);
+    }
+    @keyframes floatOwl {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .owl-showcase {
+      animation: floatOwl 5s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body data-root="../../" data-page="signup" data-area="public" data-geo="off">
+<body data-root="../../" data-page="signup" data-area="public" data-geo="off" class="bg-white min-h-screen flex flex-col">
   <div id="app-header"></div>
 
   <!-- Step 1: Role Selection Modal (blocks credential entry until selected) -->
   <div id="roleModal" class="modal open" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
-    <div class="card p-6 md:p-8 w-full max-w-lg bg-white space-y-5">
+    <div class="card p-6 md:p-8 w-full max-w-lg rounded-[2rem] bg-white space-y-5 shadow-2xl">
       <div>
         <div class="flex items-center justify-between gap-2">
-          <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full" style="background:#e6f7f2;color:var(--brand)">
+          <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full" style="background:#e6f7f2;color:var(--brand)">
             Step 1 of 2
           </span>
           <button
@@ -28,7 +69,7 @@
             ✕
           </button>
         </div>
-        <h2 id="roleModalTitle" class="text-xl md:text-2xl font-extrabold tracking-tight mt-2">
+        <h2 id="roleModalTitle" class="text-xl md:text-2xl font-extrabold tracking-tight mt-3">
           How will you use SpotGamot?
         </h2>
         <p class="mut text-xs md:text-sm mt-1">
@@ -40,11 +81,10 @@
         <button
           type="button"
           data-pick-role="customer"
-          class="card card-hover p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
+          class="card card-hover rounded-2xl p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
           style="border-color:var(--line)">
           <div>
-            <span class="text-2xl" aria-hidden="true">🧑</span>
-            <h3 class="font-extrabold text-base mt-2.5">I am a Customer</h3>
+            <h3 class="font-extrabold text-base mt-3">I am a Customer</h3>
             <p class="mut text-xs leading-relaxed mt-1">
               Search medicines across nearby pharmacies, compare live prices, and pin your location.
             </p>
@@ -55,11 +95,10 @@
         <button
           type="button"
           data-pick-role="pharmacy"
-          class="card card-hover p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
+          class="card card-hover rounded-2xl p-4 text-left flex flex-col justify-between border-2 transition focus:outline-none"
           style="border-color:var(--line)">
           <div>
-            <span class="text-2xl" aria-hidden="true">🏥</span>
-            <h3 class="font-extrabold text-base mt-2.5">I am a Drugstore Owner</h3>
+            <h3 class="font-extrabold text-base mt-3">I am a Drugstore Owner</h3>
             <p class="mut text-xs leading-relaxed mt-1">
               Register your pharmacy branch, pin your store on the map, and manage live stock.
             </p>
@@ -69,65 +108,210 @@
       </div>
 
       <div class="border-t pt-4 text-center text-xs mut" style="border-color:var(--line)">
-        Already have an account? <a id="modalToLogin" href="login.html" class="font-bold br hover:underline">Log in</a>
+        Already have an account? <a id="modalToLogin" href="login.html" class="font-extrabold br hover:underline">Log in</a>
       </div>
     </div>
   </div>
 
-  <!-- Step 2: Credentials Form -->
-  <main class="max-w-md w-full mx-auto px-4 py-12">
-    <div class="card p-7 md:p-8 bg-white">
-      <h1 class="text-2xl font-extrabold tracking-tight">Create your account</h1>
-      <p id="roleSubtitle" class="mut text-sm mt-1">Enter your details below to get started.</p>
+  <!-- Step 2: Full-Page Split Layout (Boxed Credentials Left, Large Owl Logo Right) -->
+  <main class="flex-1 w-full bg-white flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-10 lg:py-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Side: Boxed Credentials Card Only -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-start">
+        <div class="auth-card w-full max-w-[465px] rounded-[2rem] p-7 sm:p-9">
+          <!-- Top Center Mini Brand Logo -->
+          <div class="flex flex-col items-center text-center">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white border shadow-sm grid place-items-center p-1.5 mb-3.5"
+              style="border-color: var(--line)"
+            >
+              <img
+                src="../../assets/spotgamot-logo.jpg"
+                alt="SpotGamot"
+                class="w-full h-full object-contain owl-blend"
+              />
+            </div>
 
-      <!-- Selected Role Bar with Change trigger -->
-      <div class="mt-4 px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background:var(--bg);border-color:var(--line)">
-        <span>Account type: <b id="selectedRoleLabel" style="color:var(--brand)">Not selected</b></span>
-        <button id="changeRoleBtn" type="button" class="font-bold br hover:underline">Change</button>
+            <h1 class="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight" style="color: var(--text)">
+              Create your account
+            </h1>
+            <p id="roleSubtitle" class="mut text-xs sm:text-sm mt-1.5 max-w-sm">
+              Enter your details below to get started.
+            </p>
+          </div>
+
+          <!-- Selected Role Bar with Change trigger -->
+          <div
+            class="mt-4 px-4 py-2.5 rounded-2xl border flex items-center justify-between gap-2 text-xs"
+            style="background: #f3fbf8; border-color: rgba(13, 138, 106, 0.2)"
+          >
+            <span>Account type: <b id="selectedRoleLabel" style="color: var(--brand)">Not selected</b></span>
+            <button id="changeRoleBtn" type="button" class="font-extrabold br hover:underline">Change</button>
+          </div>
+
+          <form id="signupForm" class="mt-5 space-y-3.5" novalidate>
+            <fieldset id="formFields" disabled class="space-y-3.5">
+              <!-- Full Name -->
+              <div>
+                <label for="name" class="sr-only">Full name</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center mut pointer-events-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="name"
+                    type="text"
+                    class="auth-inp"
+                    placeholder="Full name (e.g., Juan Dela Cruz)"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="email" class="sr-only">Email address</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center mut pointer-events-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                      <path d="M3 7l9 6 9-6"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="email"
+                    type="email"
+                    class="auth-inp"
+                    placeholder="Email address"
+                    autocomplete="email"
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <label for="password" class="sr-only">Password (8+ characters)</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center mut pointer-events-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="password"
+                    type="password"
+                    class="auth-inp pr-11"
+                    placeholder="Password (8+ characters)"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    data-toggle-pw
+                    class="absolute inset-y-0 right-3.5 flex items-center mut hover:opacity-80 transition"
+                    aria-label="Toggle password visibility"
+                  >
+                    <svg class="w-4 h-4 eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="w-4 h-4 eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-3.17 4.49"></path>
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="2" y1="2" x2="22" y2="22"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label for="confirm" class="sr-only">Confirm password</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center mut pointer-events-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="confirm"
+                    type="password"
+                    class="auth-inp pr-11"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    data-toggle-pw
+                    class="absolute inset-y-0 right-3.5 flex items-center mut hover:opacity-80 transition"
+                    aria-label="Toggle confirm password visibility"
+                  >
+                    <svg class="w-4 h-4 eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="w-4 h-4 eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-3.17 4.49"></path>
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="2" y1="2" x2="22" y2="22"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2 text-xs mut cursor-pointer select-none pt-0.5">
+                <input id="showPw" type="checkbox"> Show passwords
+              </label>
+
+              <label class="flex items-start gap-2 text-xs mut cursor-pointer select-none leading-relaxed">
+                <input id="terms" type="checkbox" class="mt-0.5">
+                <span>I agree to the SpotGamot Terms of Service and Privacy Policy.</span>
+              </label>
+
+              <p id="err" class="alert-err" role="alert"></p>
+              <p id="ok" class="text-xs font-semibold hidden p-3 rounded-2xl" style="background:#e6f7f2;color:var(--brand)" role="status"></p>
+
+              <button
+                id="submitBtn"
+                type="submit"
+                class="auth-pill-btn w-full py-3 px-6 rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span id="submitBtnLabel">Create account</span>
+              </button>
+            </fieldset>
+          </form>
+
+          <div class="mt-6 pt-5 border-t text-center text-xs mut" style="border-color: var(--line)">
+            Already have an account?
+            <a id="toLogin" href="login.html" class="font-extrabold br hover:underline ml-1">Log in</a>
+          </div>
+        </div>
       </div>
 
-      <form id="signupForm" class="mt-5 space-y-4" novalidate>
-        <fieldset id="formFields" disabled class="space-y-4">
-          <div>
-            <label for="name" class="block text-xs font-bold mb-1.5">Full name</label>
-            <input id="name" type="text" class="inp" placeholder="Juan Dela Cruz" autocomplete="name" required>
-          </div>
+      <!-- Right Side: Enlarged SpotGamot Owl Logo Blended Seamlessly on White -->
+      <div class="lg:col-span-7 flex flex-col items-center justify-center">
+        <img
+          src="../../assets/spotgamot-logo.jpg"
+          alt="SpotGamot Owl Mascot inspecting local pharmacy map pins"
+          class="w-80 sm:w-[27rem] lg:w-[34rem] xl:w-[38rem] h-auto object-contain owl-blend owl-showcase select-none"
+        />
 
-          <div>
-            <label for="email" class="block text-xs font-bold mb-1.5">Email address</label>
-            <input id="email" type="email" class="inp" placeholder="you@example.com" autocomplete="email" required>
-          </div>
-
-          <div>
-            <label for="password" class="block text-xs font-bold mb-1.5">
-              Password <span class="mut font-normal">(8+ characters)</span>
-            </label>
-            <input id="password" type="password" class="inp" placeholder="At least 8 characters" autocomplete="new-password" required>
-          </div>
-
-          <div>
-            <label for="confirm" class="block text-xs font-bold mb-1.5">Confirm password</label>
-            <input id="confirm" type="password" class="inp" placeholder="Re-enter your password" autocomplete="new-password" required>
-          </div>
-
-          <label class="flex items-center gap-2 text-xs mut cursor-pointer select-none">
-            <input id="showPw" type="checkbox"> Show passwords
-          </label>
-
-          <label class="flex items-start gap-2 text-xs mut cursor-pointer select-none leading-relaxed">
-            <input id="terms" type="checkbox" class="mt-0.5">
-            <span>I agree to the SpotGamot Terms of Service and Privacy Policy.</span>
-          </label>
-
-          <p id="err" class="alert-err" role="alert"></p>
-          <p id="ok" class="text-xs font-semibold hidden p-3 rounded-xl" style="background:#e6f7f2;color:var(--brand)" role="status"></p>
-
-          <button id="submitBtn" type="submit" class="btn w-full py-2.5 text-sm">Create account</button>
-        </fieldset>
-      </form>
-
-      <div class="border-t mt-6 pt-5 text-center text-xs mut" style="border-color:var(--line)">
-        Already have an account? <a id="toLogin" href="login.html" class="font-bold br hover:underline">Log in</a>
+        <div
+          class="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-50 border text-xs font-bold"
+          style="border-color: var(--line); color: var(--text)"
+        >
+          <span class="w-2 h-2 rounded-full" style="background: var(--brand)"></span>
+          <span>Free for Customers · Partner Portal for Drugstores</span>
+        </div>
       </div>
     </div>
   </main>
@@ -138,6 +322,33 @@
   <script src="../../js/config.js"></script>
   <script src="../../js/shared/data.js"></script>
   <script src="../../js/shared/utils.js"></script>
+  <script>
+    // Skip unnecessary public catalog queries on auth pages without modifying api.js
+    (function () {
+      if (!window.supabase || typeof window.supabase.createClient !== "function") return;
+      const origCreateClient = window.supabase.createClient.bind(window.supabase);
+      window.supabase.createClient = function (...args) {
+        const client = origCreateClient(...args);
+        const origFrom = client.from.bind(client);
+        client.from = function (table) {
+          if (["medicines", "drugstores_v", "stock"].includes(table)) {
+            const empty = Promise.resolve({ data: [], error: null });
+            const noopBuilder = {
+              select: () => noopBuilder,
+              eq: () => noopBuilder,
+              order: () => noopBuilder,
+              limit: () => noopBuilder,
+              maybeSingle: () => Promise.resolve({ data: null, error: null }),
+              then: (onFulfilled, onRejected) => empty.then(onFulfilled, onRejected),
+            };
+            return noopBuilder;
+          }
+          return origFrom(table);
+        };
+        return client;
+      };
+    })();
+  </script>
   <script src="../../js/shared/api.js"></script>
   <script src="../../js/shared/layout.js"></script>
   <script>
@@ -165,22 +376,24 @@
       const roleLabel = document.getElementById("selectedRoleLabel");
       const subtitle = document.getElementById("roleSubtitle");
       const submitBtn = document.getElementById("submitBtn");
+      const submitBtnLabel = document.getElementById("submitBtnLabel");
       const nameEl = document.getElementById("name");
       const emailEl = document.getElementById("email");
       const pwEl = document.getElementById("password");
       const confirmEl = document.getElementById("confirm");
+      const showPwEl = document.getElementById("showPw");
       const termsEl = document.getElementById("terms");
       const errEl = document.getElementById("err");
       const okEl = document.getElementById("ok");
 
       const ROLE_META = {
         customer: {
-          label: "🧑 Customer",
+          label: "Customer",
           subtitle: "Search medicines across nearby pharmacies and compare live stock prices.",
           cta: "Create customer account"
         },
         pharmacy: {
-          label: "🏥 Drugstore Owner",
+          label: "Drugstore Owner",
           subtitle: "Create your partner account first, then register your pharmacy details.",
           cta: "Continue to drugstore setup"
         }
@@ -197,7 +410,7 @@
         const meta = ROLE_META[role];
         roleLabel.textContent = meta.label;
         subtitle.textContent = meta.subtitle;
-        submitBtn.textContent = meta.cta;
+        submitBtnLabel.textContent = meta.cta;
         errEl.textContent = "";
 
         modal.classList.remove("open");
@@ -220,10 +433,18 @@
 
       document.getElementById("changeRoleBtn").addEventListener("click", openRoleModal);
 
-      document.getElementById("showPw").addEventListener("change", (e) => {
-        const type = e.target.checked ? "text" : "password";
+      function syncPasswordVisibility(visible) {
+        const type = visible ? "text" : "password";
         pwEl.type = type;
         confirmEl.type = type;
+        showPwEl.checked = visible;
+        document.querySelectorAll(".eye-open").forEach((el) => el.classList.toggle("hidden", visible));
+        document.querySelectorAll(".eye-closed").forEach((el) => el.classList.toggle("hidden", !visible));
+      }
+
+      showPwEl.addEventListener("change", (e) => syncPasswordVisibility(e.target.checked));
+      document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+        btn.addEventListener("click", () => syncPasswordVisibility(pwEl.type === "password"));
       });
 
       document.getElementById("signupForm").addEventListener("submit", async (e) => {
@@ -263,7 +484,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Creating account…";
+        submitBtnLabel.textContent = "Creating account…";
 
         const postSignupNext = selectedRole === "pharmacy" ? "pages/pharmacy/signup.html" : next;
         const res = await SG.auth.signUp({
@@ -277,7 +498,7 @@
         if (res.error) {
           errEl.textContent = res.error.message || "Could not create your account.";
           submitBtn.disabled = false;
-          submitBtn.textContent = ROLE_META[selectedRole].cta;
+          submitBtnLabel.textContent = ROLE_META[selectedRole].cta;
           return;
         }
 
@@ -289,7 +510,7 @@
         okEl.textContent = "Account created! Please check your email to confirm your address, then log in.";
         okEl.classList.remove("hidden");
         submitBtn.disabled = false;
-        submitBtn.textContent = ROLE_META[selectedRole].cta;
+        submitBtnLabel.textContent = ROLE_META[selectedRole].cta;
       });
     })();
   </script>
