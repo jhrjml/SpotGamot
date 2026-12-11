@@ -117,6 +117,7 @@ window.SG = window.SG || {};
     if (role === "customer" && (isPrem || SG.session.isPremium())) {
       links.push(
         link("pages/free/reservations.html", "Reservations", "reservations"),
+        link("pages/free/my-medicine.html", "My medicine", "my-medicine"),
       );
     }
 
@@ -927,6 +928,13 @@ window.SG = window.SG || {};
            </a>`
         : "";
 
+    const myMedicineMenuBtn =
+      role === "customer" && isPrem
+        ? `<a href="${r}pages/free/my-medicine.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">
+             <span>My medicine</span>
+           </a>`
+        : "";
+
     el.innerHTML = `
       <div class="relative">
         <button id="acctMenuBtn" type="button" aria-expanded="false" class="flex items-center gap-2 text-sm font-semibold px-2.5 py-1.5 rounded-xl hover:opacity-85 transition border" style="background:var(--surface-2);border-color:var(--line)" title="Account & plan">
@@ -944,6 +952,7 @@ window.SG = window.SG || {};
 
           ${planSection}
           ${reservationsMenuBtn}
+          ${myMedicineMenuBtn}
           ${dashboardShortcut}
 
           <button id="acctEditBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 flex items-center justify-between">

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My medicine – SpotGamot</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body
+    data-root="../../"
+    data-page="my-medicine"
+    data-area="public"
+    data-geo="off"
+  >
+    <div id="app-header"></div>
+
+    <main class="max-w-[1600px] w-full mx-auto px-4 py-8">
+      <div id="top" class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+              My medicine
+            </h1>
+            <span class="pill">★ Premium</span>
+          </div>
+          <p class="mut text-sm mt-1">
+            Track your tablets, set a daily schedule, and get an alert before
+            your supply runs out.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="notifyBox"></div>
+          <button id="addBtn" type="button" class="btn text-sm">
+            + Add medicine
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs mut mt-3">
+        Alarms ring (with a sound and a notification) while SpotGamot is open in
+        your browser. Keep a tab open so you don’t miss a dose.
+      </p>
+
+      <div id="alarmBanner" class="mt-4 space-y-3"></div>
+
+      <div
+        id="list"
+        class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-5"
+      ></div>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/shared/data.js"></script>
+    <script src="../../js/shared/utils.js"></script>
+    <script src="../../js/shared/api.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+    <script src="../../js/premium/my-medicine.js"></script>
+    <script>
+      SG.layout.init();
+    </script>
+  </body>
+</html>
