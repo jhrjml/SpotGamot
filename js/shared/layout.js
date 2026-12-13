@@ -340,7 +340,7 @@ window.SG = window.SG || {};
     const updatePayButtonLabel = () => {
       const btn = document.getElementById("sgConfirmUpgrade");
       if (!btn || btn.disabled) return;
-      const amount = chosenPlan === "yearly" ? "₱1,188" : "₱149";
+      const amount = chosenPlan === "yearly" ? "₱1,788" : "₱149";
       btn.textContent = `Pay ${amount} & Activate`;
     };
 
@@ -384,7 +384,7 @@ window.SG = window.SG || {};
                   <span class="text-xs font-bold">Yearly</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#e6f7f2;color:var(--brand)">Save 17%</span>
                 </div>
-                <div class="text-xl font-extrabold mt-0.5">₱1,188 <span class="text-xs font-normal mut">/ year</span></div>
+                <div class="text-xl font-extrabold mt-0.5">₱1,788 <span class="text-xs font-normal mut">/ year</span></div>
                 <div class="text-[11px] mut mt-0.5">Billed annually</div>
               </button>
             </div>
