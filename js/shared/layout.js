@@ -340,7 +340,7 @@ window.SG = window.SG || {};
     const updatePayButtonLabel = () => {
       const btn = document.getElementById("sgConfirmUpgrade");
       if (!btn || btn.disabled) return;
-      const amount = chosenPlan === "yearly" ? "₱1,188" : "₱99";
+      const amount = chosenPlan === "yearly" ? "₱1,188" : "₱149";
       btn.textContent = `Pay ${amount} & Activate`;
     };
 
@@ -447,7 +447,7 @@ window.SG = window.SG || {};
 
           <div class="flex justify-end gap-2 pt-1">
             <button type="button" data-close-modal="sgUpgradeModal" class="btn2 text-sm">Maybe later</button>
-            <button id="sgConfirmUpgrade" type="button" class="btn text-sm px-5">Pay ₱99 &amp; Activate</button>
+            <button id="sgConfirmUpgrade" type="button" class="btn text-sm px-5">Pay ₱149 &amp; Activate</button>
           </div>
         </div>`;
       document.body.appendChild(modal);
